@@ -8,6 +8,7 @@ export default function Footer() {
         <nav className="flex flex-wrap items-center gap-6 sm:gap-8">
           <a href="#what-we-do" className="font-heading text-[12px] text-graphite hover:text-charcoal transition-colors duration-200 link-underline py-1 min-h-[44px] flex items-center tracking-wide">Services</a>
           <a href="#case-studies" className="font-heading text-[12px] text-graphite hover:text-charcoal transition-colors duration-200 link-underline py-1 min-h-[44px] flex items-center tracking-wide">Case Studies</a>
+          <a href="#process" className="font-heading text-[12px] text-graphite hover:text-charcoal transition-colors duration-200 link-underline py-1 min-h-[44px] flex items-center tracking-wide">Process</a>
           <a href="#faq" className="font-heading text-[12px] text-graphite hover:text-charcoal transition-colors duration-200 link-underline py-1 min-h-[44px] flex items-center tracking-wide">FAQ</a>
           <a href="contact.html" className="font-heading text-[12px] text-graphite hover:text-charcoal transition-colors duration-200 link-underline py-1 min-h-[44px] flex items-center tracking-wide">Contact</a>
           <a href="/book" className="btn-primary-outline text-center py-2.5 px-5">
@@ -17,7 +18,7 @@ export default function Footer() {
       </div>
       <div className="max-w-content mx-auto mt-4 sm:mt-6 pt-4 sm:pt-6 border-t border-charcoal/[0.05] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <p className="text-graphite/80 text-[11px] sm:text-[12px] tracking-wide">
-          © 2025 Project Pilot
+          © 2026 Project Pilot
         </p>
       </div>
     </footer>
