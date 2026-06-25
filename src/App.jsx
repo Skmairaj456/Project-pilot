@@ -14,7 +14,6 @@ import Footer from './components/Footer'
 import BackToTop from './components/BackToTop'
 import BookingForm from './components/BookingForm'
 
-const PortfolioShowcase = lazy(() => import('./portfolio/PortfolioShowcase'))
 const MairajPortfolio = lazy(() => import('./mairaj/MairajPortfolio'))
 
 function getPageFromPath(path) {
@@ -90,9 +89,6 @@ export default function App() {
         <TrustedBy />
         <WhatWeDo />
         <WhyChooseUs />
-        <Suspense fallback={<div className="min-h-[40vh] bg-portfolio-void" aria-hidden />}>
-          <PortfolioShowcase />
-        </Suspense>
         <HowWeWork />
         <TrustSignals />
         <FAQ />

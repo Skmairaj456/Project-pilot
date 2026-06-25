@@ -56,8 +56,8 @@ export default function Hero() {
           </motion.p>
 
           <motion.div variants={item} className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <a href="#work" className="font-heading text-[13px] font-semibold text-charcoal link-underline py-2">
-              Explore Our Work
+            <a href="#what-we-do" className="font-heading text-[13px] font-semibold text-charcoal link-underline py-2">
+              See What We Do
             </a>
           </motion.div>
         </motion.div>
