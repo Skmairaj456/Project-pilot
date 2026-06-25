@@ -1,5 +1,4 @@
 import { useScrollReveal } from '../hooks/useScrollReveal'
-import { motion } from 'framer-motion'
 
 const steps = [
   { title: 'Strategy Call', body: 'We learn your business, goals, and constraints. No assumptions. You will have a clear understanding of next steps after this call.' },
@@ -8,11 +7,8 @@ const steps = [
   { title: 'Launch & Optimize', body: 'Go live with full support. We monitor performance, fix issues, and help optimize for better results.' },
 ]
 
-const container = { visible: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } } }
-const item = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } } }
-
 export default function HowWeWork() {
-  const ref = useScrollReveal({ y: 36, duration: 0.85 })
+  const ref = useScrollReveal({ y: 20 })
   return (
     <section
       ref={ref}
@@ -40,17 +36,10 @@ export default function HowWeWork() {
             aria-hidden="true"
           />
 
-          <motion.div
-            className="space-y-0"
-            initial="hidden"
-            variants={container}
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
-          >
+          <div className="space-y-0">
             {steps.map(({ title, body }, i) => (
-              <motion.div
+              <div
                 key={title}
-                variants={item}
                 className="relative flex gap-4 sm:gap-6 py-6 sm:py-8 first:pt-0 last:pb-0 border-b border-charcoal/[0.06] last:border-0"
               >
                 {/* Node circle */}
@@ -68,9 +57,9 @@ export default function HowWeWork() {
                     {body}
                   </p>
                 </div>
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

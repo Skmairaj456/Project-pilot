@@ -7,17 +7,35 @@
  */
 
 import { useRef, useEffect, useState, useCallback } from 'react'
-import { motion, useInView, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { motion, useMotionValue, useTransform } from 'framer-motion'
 import LabEnvironment from './LabEnvironment'
 import { useLabScroll } from './useLabScroll'
+import { useDevice } from '../../hooks/useDevice'
 import {
   StoryAI, StoryERP, StoryAutomation, StoryCloud, StorySaaS, StoryEngineeringTrace,
 } from './ProductStories'
+import { PROFILE, ACHIEVEMENTS, FEATURED_PROJECTS } from '../data/content'
 
 const EMAIL    = 'skmairaj04@gmail.com'
 const GITHUB   = 'https://github.com/Skmairaj456'
 const PP       = 'https://projectpilot.co.in'
 const LINKEDIN = 'https://www.linkedin.com/in/mairaj-shaik'
+const FOUNDER_WEBP = '/founder-v2.webp'
+const FOUNDER_PNG  = '/founder-v2.png'
+
+const ROLES = PROFILE.titles
+const STATS = ACHIEVEMENTS.slice(0, 3).map(({ suffix, label, value }) => ({
+  value: `${value}${suffix}`,
+  label,
+}))
+
+const STUDIO_DOTS = Array.from({ length: 12 }, (_, i) => ({
+  x: (i * 47 + 15) % 100,
+  y: (i * 61 + 20) % 100,
+  s: 1.5 + (i % 2),
+  dur: 4 + (i % 4),
+  delay: (i % 5) * 0.5,
+}))
 
 const ease = [0.22, 1, 0.36, 1]
 
@@ -29,12 +47,6 @@ const BEATS = [
   { id: 'impact',      range: [0.68, 0.88] },
   { id: 'future',      range: [0.84, 1.0] },
 ]
-
-function useReveal(amount = 0.12) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, amount })
-  return [ref, inView]
-}
 
 function getActiveBeat(progress) {
   return BEATS.find((b) => progress >= b.range[0] && progress < b.range[1]) ?? BEATS[BEATS.length - 1]
@@ -56,14 +68,26 @@ function LabNav({ progress }) {
       <header className={`lab-nav ${scrolled ? 'lab-nav--scrolled' : ''}`}>
         <div className="flex items-center gap-3">
           <img src="/favicon-48.png" alt="" className="w-7 h-7" width="48" height="48" />
-          <span className="font-heading font-bold text-white text-sm tracking-tight">The Product Lab</span>
+          <div className="flex flex-col">
+            <span className="font-heading font-bold text-charcoal text-sm tracking-tight leading-tight">Mairaj Shaik</span>
+            <span className="font-sans text-[10px] text-graphite/55 hidden sm:block">AI Engineer &amp; Founder</span>
+          </div>
         </div>
-        <a href={PP} className="font-heading text-[11px] font-semibold text-white/45 hover:text-white border border-white/[0.1] hover:border-white/25 px-3.5 py-1.5 rounded-lg transition-all">
-          ProjectPilot ↗
+        <a href={PP} className="font-heading text-[10px] sm:text-[11px] font-semibold text-graphite/60 hover:text-charcoal border border-charcoal/10 hover:border-charcoal/25 px-2.5 sm:px-3.5 py-1.5 rounded-lg transition-all shrink-0">
+          <span className="hidden xs:inline">ProjectPilot </span>↗
         </a>
       </header>
 
-      <div className="lab-progress" aria-hidden>
+      <div className="lab-progress lab-progress--rail" aria-hidden>
+        {BEATS.map((b) => (
+          <span
+            key={b.id}
+            className={`lab-progress__dot ${active.id === b.id ? 'lab-progress__dot--active' : ''}`}
+          />
+        ))}
+      </div>
+
+      <div className="lab-progress lab-progress--mobile" aria-hidden>
         {BEATS.map((b) => (
           <span
             key={b.id}
@@ -83,130 +107,209 @@ function BeatBridge() {
   )
 }
 
-/* ── Floating wireframe fragments — studio only, morph on scroll ── */
-function FloatingProto({ children, style, delay = 0, floatY = 8 }) {
+/* ── Floating wireframe fragments — desktop only ── */
+function FloatingProto({ children, style, delay = 0, className = '' }) {
   return (
-    <motion.div
-      className="lab-floating-proto absolute pointer-events-none lab-glass"
-      style={{ ...style, overflow: 'hidden' }}
-      initial={{ opacity: 0, scale: 0.9, y: 20 }}
-      animate={{ opacity: 1, scale: 1, y: [0, -floatY, 0] }}
-      transition={{
-        opacity: { delay, duration: 0.8 },
-        scale: { delay, duration: 0.8 },
-        y: { delay: delay + 1, duration: 5 + delay, repeat: Infinity, ease: 'easeInOut' },
-      }}
+    <div
+      className={`lab-floating-proto lab-floating-proto--drift ${className} absolute pointer-events-none lab-glass`}
+      style={{ ...style, overflow: 'hidden', animationDelay: `${delay + 0.4}s` }}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }
 
 /* ══════════════════════════════════════════════════════════
    BEAT 1 · ARRIVAL — The Studio
 ══════════════════════════════════════════════════════════ */
-function StudioBeat({ onMouseMove }) {
-  const rawX = useMotionValue(0)
-  const rawY = useMotionValue(0)
-  const sx = useSpring(rawX, { stiffness: 30, damping: 20 })
-  const sy = useSpring(rawY, { stiffness: 30, damping: 20 })
-  const charX = useTransform(sx, (v) => v * 0.08)
-  const charY = useTransform(sy, (v) => v * 0.06)
+function StudioBeat({ mouseX, mouseY, parallax }) {
+  const charX = useTransform(mouseX, (v) => (parallax ? v * 5 : 0))
+  const charY = useTransform(mouseY, (v) => (parallax ? v * 4 : 0))
+  const [founderReady, setFounderReady] = useState(false)
+  const founderRef = useRef(null)
 
-  const handleMove = useCallback((e) => {
-    rawX.set((e.clientX / window.innerWidth - 0.5) * 30)
-    rawY.set((e.clientY / window.innerHeight - 0.5) * 20)
-    onMouseMove?.(e)
-  }, [rawX, rawY, onMouseMove])
+  useEffect(() => {
+    if (founderRef.current?.complete) setFounderReady(true)
+  }, [])
 
-  const container = { hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.2 } } }
+  const container = { hidden: {}, show: { transition: { staggerChildren: 0.05, delayChildren: 0.04 } } }
   const up = {
-    hidden: { opacity: 0, y: 22 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
+    hidden: { opacity: 0, y: 12 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.45, ease } },
   }
 
   return (
-    <section data-beat="studio" className="lab-beat lab-morph-out" onMouseMove={handleMove}>
-      <FloatingProto style={{ right: '2%', top: '12%', width: 200 }} delay={0.8} floatY={10}>
+    <section data-beat="studio" className="lab-beat lab-beat--studio">
+      <div className="lab-studio-fade relative w-full min-h-[inherit]">
+      <div className="lab-studio-grid" aria-hidden />
+      <div className="lab-studio-blob" aria-hidden />
+      <div className="lab-studio-blob lab-studio-blob--left" aria-hidden />
+      <div className="lab-studio-grain" aria-hidden />
+      <div className="lab-studio-dots" aria-hidden>
+        {STUDIO_DOTS.map((d, i) => (
+          <span
+            key={i}
+            className="lab-studio-dot"
+            style={{
+              left: `${d.x}%`,
+              top: `${d.y}%`,
+              width: d.s,
+              height: d.s,
+              animationDuration: `${d.dur}s`,
+              animationDelay: `${d.delay}s`,
+            }}
+          />
+        ))}
+      </div>
+
+      <FloatingProto style={{ right: '2%', top: '12%', width: 200 }} delay={0.25} className="lab-floating-proto--desktop">
         <div className="lab-concept-fragment">
           <div className="lab-concept-fragment__line" style={{ width: '55%' }} />
-          <p>Problem: five tools,<br />one spreadsheet</p>
+          <p>Founder of<br />ProjectPilot</p>
         </div>
       </FloatingProto>
 
-      <FloatingProto style={{ right: '20%', top: '8%', width: 160 }} delay={1.1} floatY={7}>
+      <FloatingProto style={{ right: '20%', top: '8%', width: 160 }} delay={0.4} className="lab-floating-proto--desktop">
         <div className="lab-concept-fragment">
-          <div className="lab-concept-node"><span className="lab-concept-node__dot" /><span>Order</span></div>
-          <div className="lab-concept-node"><span className="lab-concept-node__dot" /><span>Inventory</span></div>
-          <div className="lab-concept-node"><span className="lab-concept-node__dot" /><span>Ship</span></div>
+          <div className="lab-concept-node"><span className="lab-concept-node__dot" /><span>20+ projects</span></div>
+          <div className="lab-concept-node"><span className="lab-concept-node__dot" /><span>8+ AI systems</span></div>
+          <div className="lab-concept-node"><span className="lab-concept-node__dot" /><span>15+ deployments</span></div>
         </div>
       </FloatingProto>
 
-      <FloatingProto style={{ right: '5%', bottom: '22%', width: 180 }} delay={1.4} floatY={9}>
+      <FloatingProto style={{ right: '5%', bottom: '22%', width: 180 }} delay={0.55} className="lab-floating-proto--desktop">
         <div className="lab-concept-fragment">
-          <p style={{ color: 'rgba(139,92,246,0.7)', marginBottom: 6 }}>signal → pattern → decision</p>
-          <div className="lab-concept-fragment__line" style={{ width: '80%', background: 'rgba(139,92,246,0.4)' }} />
-          <div className="lab-concept-fragment__line" style={{ width: '50%', background: 'rgba(139,92,246,0.25)' }} />
+          <p style={{ color: 'rgba(201,184,150,0.85)', marginBottom: 6 }}>idea → build → ship</p>
+          <div className="lab-concept-fragment__line" style={{ width: '80%', background: 'rgba(212,196,168,0.5)' }} />
+          <div className="lab-concept-fragment__line" style={{ width: '50%', background: 'rgba(212,196,168,0.3)' }} />
         </div>
       </FloatingProto>
 
-      <FloatingProto style={{ right: '26%', bottom: '18%', width: 140 }} delay={1.7} floatY={6}>
+      <FloatingProto style={{ right: '26%', bottom: '18%', width: 140 }} delay={0.7} className="lab-floating-proto--desktop">
         <div className="lab-concept-fragment">
-          <p>trigger → classify → route → done</p>
+          <p>for founders<br />&amp; growing teams</p>
         </div>
       </FloatingProto>
 
       <motion.div
         className="lab-character absolute right-0 bottom-0 pointer-events-none hidden lg:block"
-        style={{ height: 'min(90vh,700px)', zIndex: 3, x: charX, y: charY }}
-        initial={{ opacity: 0, scale: 0.97 }}
-        animate={{ opacity: 0.95, scale: 1 }}
-        transition={{ delay: 0.3, duration: 1.4, ease }}
+        style={{
+          height: 'min(90vh,700px)',
+          zIndex: 3,
+          x: charX,
+          y: charY,
+        }}
       >
-        <motion.img
-          src="/founder-v2.png"
-          alt="Mairaj Shaik"
-          draggable={false}
-          className="h-full w-auto object-contain select-none"
-          style={{ filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.35))' }}
-          animate={{ y: [0, -10, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-        />
+        <div className="lab-character__plate" aria-hidden />
+        <div className="lab-character__glow" aria-hidden />
+        <div className={`lab-character__float h-full relative z-[1] ${founderReady ? 'lab-character__float--ready' : ''}`}>
+          <picture>
+            <source srcSet={FOUNDER_WEBP} type="image/webp" />
+            <img
+              ref={founderRef}
+              src={FOUNDER_PNG}
+              alt="Mairaj Shaik"
+              draggable={false}
+              width={1536}
+              height={1024}
+              fetchPriority="high"
+              loading="eager"
+              decoding="async"
+              onLoad={() => setFounderReady(true)}
+              className="h-full w-auto object-contain select-none lab-character__img"
+            />
+          </picture>
+        </div>
       </motion.div>
 
       <div className="lab-beat__inner relative z-10 max-w-[680px]">
-        <motion.div variants={container} initial="hidden" animate="show">
-          <motion.p variants={up} className="font-mono uppercase mb-7" style={{ fontSize: '0.58rem', letterSpacing: '0.42em', color: 'rgba(212,196,168,0.55)' }}>
-            The Product Lab
-          </motion.p>
+        <motion.div variants={container} initial="hidden" animate="show" className="relative">
+          <motion.div variants={up} className="mb-5 sm:mb-7">
+            <p className="eyebrow">AI Engineer · Founder · Portfolio</p>
+            <span className="mt-3 block w-14 h-0.5 rounded-full bg-gradient-to-r from-champagne to-transparent" aria-hidden />
+          </motion.div>
 
           {['MAIRAJ', 'SHAIK'].map((word, wi) => (
             <div key={word} style={{ overflow: 'hidden' }}>
               <motion.h1
-                className="font-heading font-bold leading-none text-white"
-                style={{ fontSize: 'clamp(4rem,10vw,9rem)', letterSpacing: '-0.055em' }}
+                className={`font-heading font-bold leading-none ${wi === 1 ? 'font-serif italic font-normal text-champagne' : 'text-charcoal'}`}
+                style={{ fontSize: 'clamp(2.75rem, 13vw, 9rem)', letterSpacing: '-0.055em' }}
                 initial={{ y: '110%' }}
                 animate={{ y: 0 }}
-                transition={{ duration: 1.1, ease, delay: 0.2 + wi * 0.08 }}
+                transition={{ duration: 0.85, ease, delay: 0.15 + wi * 0.06 }}
               >
                 {word}
               </motion.h1>
             </div>
           ))}
 
-          <motion.p variants={up} className="font-sans max-w-[44ch] mt-6 mb-10" style={{ fontSize: 'clamp(0.85rem,1.1vw,1rem)', color: 'rgba(255,255,255,0.42)', lineHeight: 1.85 }}>
-            Where software products are imagined, engineered, and launched.
+          <motion.div variants={up} className="flex flex-wrap gap-x-3 gap-y-1 mt-5 sm:mt-6 mb-4 sm:mb-5">
+            {ROLES.map((role, i) => (
+              <span
+                key={role}
+                className={`font-heading font-semibold ${i === 0 ? 'text-charcoal' : 'text-graphite/50'}`}
+                style={{ fontSize: 'clamp(0.82rem, 3.2vw, 1.25rem)', letterSpacing: '-0.02em' }}
+              >
+                {role}
+              </span>
+            ))}
+          </motion.div>
+
+          <motion.p variants={up} className="font-sans text-graphite max-w-[44ch] mb-6 sm:mb-8 text-[0.9rem] sm:text-base leading-relaxed">
+            I design and build production-ready software — AI platforms, automation systems, enterprise products, and the backends that power them. Founder of ProjectPilot.
           </motion.p>
 
-          <motion.div variants={up} className="flex flex-wrap gap-3">
-            <a href="#ideas" style={{ background: '#4F7CFF', color: '#fff', minHeight: 48 }} className="inline-flex items-center justify-center font-heading font-semibold text-[11px] tracking-widest uppercase px-7 py-3.5 rounded-lg hover:opacity-90 transition-opacity">
-              Enter the Lab
+          <motion.div variants={up} className="lab-character-mobile lg:hidden mb-6 sm:mb-8">
+              <div className="lab-character-mobile__glow" aria-hidden />
+              <picture>
+                <source srcSet={FOUNDER_WEBP} type="image/webp" />
+                <img
+                  src={FOUNDER_PNG}
+                  alt="Mairaj Shaik"
+                  draggable={false}
+                  width={1536}
+                  height={1024}
+                  loading="eager"
+                  decoding="async"
+                  className="lab-character-mobile__img"
+                />
+              </picture>
+            </motion.div>
+
+          <motion.div variants={up} className="lab-glass lab-hero-stats-panel lab-hero-stats-panel--grid mb-8 sm:mb-10">
+            {STATS.map((s) => (
+              <div key={s.label}>
+                <p className="font-heading font-bold text-charcoal" style={{ fontSize: 'clamp(1.25rem, 2vw, 1.65rem)', letterSpacing: '-0.04em' }}>
+                  {s.value}
+                </p>
+                <p className="font-mono text-[8px] uppercase tracking-widest mt-0.5 text-graphite/50">{s.label}</p>
+              </div>
+            ))}
+          </motion.div>
+
+          <motion.div variants={up} className="lab-hero-cta flex flex-col xs:flex-row flex-wrap gap-3">
+            <a href="#showcase" className="lab-btn-primary inline-flex items-center justify-center font-heading font-semibold text-[11px] tracking-widest uppercase px-7 py-3.5 rounded-lg bg-gradient-cta text-cream hover:opacity-90 transition-opacity min-h-[48px]">
+              See My Work
             </a>
-            <a href={`mailto:${EMAIL}`} style={{ color: 'rgba(255,255,255,0.55)', borderColor: 'rgba(255,255,255,0.12)', minHeight: 48 }} className="inline-flex items-center justify-center font-heading font-semibold text-[11px] tracking-widest uppercase border px-7 py-3.5 rounded-lg hover:border-white/28 hover:text-white/80 transition-all">
+            <a href={`mailto:${EMAIL}`} className="lab-btn-secondary inline-flex items-center justify-center font-heading font-semibold text-[11px] tracking-widest uppercase border border-charcoal/10 text-charcoal hover:border-charcoal/25 hover:text-graphite px-7 py-3.5 rounded-lg transition-all min-h-[48px]">
               Get In Touch
             </a>
           </motion.div>
+
+          <motion.div
+            variants={up}
+            className="absolute bottom-6 left-4 sm:left-6 md:left-12 hidden sm:flex flex-col items-center gap-1.5 text-graphite/45"
+            aria-hidden
+          >
+            <span className="text-[10px] font-heading uppercase tracking-[0.2em]">Scroll</span>
+            <motion.span
+              className="block w-px h-10 bg-champagne/60 origin-top"
+              animate={{ scaleY: [0.35, 1, 0.35] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+            />
+          </motion.div>
         </motion.div>
+      </div>
       </div>
     </section>
   )
@@ -216,64 +319,50 @@ function StudioBeat({ onMouseMove }) {
    BEAT 2 · IDEAS EMERGE — engineering stories
 ══════════════════════════════════════════════════════════ */
 const PRODUCT_ITEMS = [
-  { id: 'ai', label: 'AI Systems', desc: 'Models that find patterns in noise and surface decisions before humans would.', accent: '#8b5cf6', Story: StoryAI },
-  { id: 'erp', label: 'ERP Platforms', desc: 'Orders, inventory, and production connected in one operational flow.', accent: '#38bdf8', Story: StoryERP },
-  { id: 'auto', label: 'Automation', desc: 'Workflows that classify, route, and resolve without supervision.', accent: '#4ade80', Story: StoryAutomation },
-  { id: 'cloud', label: 'Cloud Architecture', desc: 'Services that authenticate, process, queue, and persist reliably at scale.', accent: '#f59e0b', Story: StoryCloud },
-  { id: 'saas', label: 'SaaS Products', desc: 'Software designed around how teams actually adopt and extract value.', accent: '#ec4899', Story: StorySaaS },
+  { id: 'ai', label: 'AI Systems', desc: 'I build models that surface decisions — not more dashboards.', accent: '#8b5cf6', Story: StoryAI },
+  { id: 'erp', label: 'ERP Platforms', desc: 'I connect orders, inventory, and production into one flow clients actually use.', accent: '#38bdf8', Story: StoryERP },
+  { id: 'auto', label: 'Automation', desc: 'I design workflows that classify, route, and resolve without someone watching the inbox.', accent: '#4ade80', Story: StoryAutomation },
+  { id: 'cloud', label: 'Cloud Architecture', desc: 'I architect services that authenticate, scale, and stay reliable under real load.', accent: '#f59e0b', Story: StoryCloud },
+  { id: 'saas', label: 'SaaS Products', desc: 'I ship multi-tenant products built around how teams adopt and get value fast.', accent: '#ec4899', Story: StorySaaS },
 ]
 
-function ProductCard({ item, index }) {
-  const [ref, inView] = useReveal(0.15)
+function ProductCard({ item }) {
   const { Story } = item
 
   return (
     <motion.div
-      ref={ref}
       className="lab-glass lab-morph-in"
       style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}
-      initial={{ opacity: 0, y: 32, scale: 0.97 }}
-      animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
-      transition={{ duration: 0.7, delay: (index % 2) * 0.1, ease }}
-      whileHover={{ y: -6, borderColor: `${item.accent}33`, transition: { duration: 0.3 } }}
+      whileHover={{ y: -4, transition: { duration: 0.25 } }}
     >
       <div style={{ height: 2, background: `linear-gradient(90deg,${item.accent},transparent)` }} />
-      <div style={{ padding: '10px 10px 0', height: 'clamp(200px,26vh,250px)', flexShrink: 0 }}>
+      <div style={{ padding: '10px 10px 0', height: 'clamp(180px, 28vw, 250px)', flexShrink: 0 }}>
         <Story />
       </div>
       <div style={{ padding: '4px 16px 18px' }}>
         <p style={{ fontSize: 'clamp(0.85rem,1.2vw,1rem)', fontWeight: 700, color: item.accent, marginBottom: 5, letterSpacing: '-0.02em', fontFamily: 'Syne,sans-serif' }}>{item.label}</p>
-        <p style={{ fontSize: 'clamp(0.7rem,0.88vw,0.78rem)', color: 'rgba(255,255,255,0.40)', lineHeight: 1.75 }}>{item.desc}</p>
+        <p className="text-graphite/70" style={{ fontSize: 'clamp(0.7rem,0.88vw,0.78rem)', lineHeight: 1.75 }}>{item.desc}</p>
       </div>
     </motion.div>
   )
 }
 
 function IdeasBeat() {
-  const [ref, inView] = useReveal(0.08)
-
   return (
     <section id="ideas" data-beat="ideas" className="lab-beat lab-beat--overlap-deep">
       <div className="lab-beat__inner">
-        <motion.div ref={ref} className="mb-10 sm:mb-12 lab-morph-in">
-          <motion.p className="font-mono uppercase mb-4" style={{ fontSize: '0.58rem', letterSpacing: '0.42em', color: 'rgba(212,196,168,0.45)' }}
-            initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}} transition={{ duration: 0.7 }}>
-            Ideas emerge
-          </motion.p>
-          <div style={{ overflow: 'hidden' }}>
-            <motion.h2 className="font-heading font-bold text-white leading-none" style={{ fontSize: 'clamp(2rem,5vw,4.5rem)', letterSpacing: '-0.045em' }}
-              initial={{ y: '110%' }} animate={inView ? { y: 0 } : {}} transition={{ duration: 0.95, ease }}>
-              Interfaces take shape.
-            </motion.h2>
-          </div>
-          <motion.p className="mt-4 font-sans max-w-[44ch]" style={{ fontSize: 'clamp(0.82rem,1.05vw,0.95rem)', color: 'rgba(255,255,255,0.38)', lineHeight: 1.85 }}
-            initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}} transition={{ delay: 0.3, duration: 0.7 }}>
-            Wireframes become engineering stories. Each visual explains a real problem being solved.
-          </motion.p>
-        </motion.div>
+        <div className="mb-10 sm:mb-12 lab-morph-in">
+          <p className="eyebrow mb-4">What I do</p>
+          <h2 className="font-heading font-bold text-charcoal leading-none" style={{ fontSize: 'clamp(2rem,5vw,4.5rem)', letterSpacing: '-0.045em' }}>
+            I build across the stack.
+          </h2>
+          <p className="mt-4 font-sans text-graphite max-w-[44ch]" style={{ fontSize: 'clamp(0.82rem,1.05vw,0.95rem)', lineHeight: 1.85 }}>
+            AI, automation, enterprise software, cloud — these are the kinds of systems I design, engineer, and ship for clients and my own products.
+          </p>
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
-          {PRODUCT_ITEMS.map((item, i) => <ProductCard key={item.id} item={item} index={i} />)}
+          {PRODUCT_ITEMS.map((item) => <ProductCard key={item.id} item={item} />)}
         </div>
       </div>
     </section>
@@ -284,29 +373,20 @@ function IdeasBeat() {
    BEAT 3 · SYSTEMS CONNECT
 ══════════════════════════════════════════════════════════ */
 function EngineeringBeat() {
-  const [ref, inView] = useReveal(0.1)
-
   return (
     <section id="engineering" data-beat="engineering" className="lab-beat lab-beat--overlap-deep">
       <div className="lab-beat__inner">
-        <motion.div ref={ref} className="mb-10 sm:mb-12 max-w-xl lab-morph-in">
-          <motion.p className="font-mono uppercase mb-4" style={{ fontSize: '0.58rem', letterSpacing: '0.42em', color: 'rgba(212,196,168,0.45)' }}
-            initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}} transition={{ duration: 0.7 }}>
-            Systems connect
-          </motion.p>
-          <div style={{ overflow: 'hidden' }}>
-            <motion.h2 className="font-heading font-bold text-white leading-none" style={{ fontSize: 'clamp(2rem,5vw,4.5rem)', letterSpacing: '-0.045em' }}
-              initial={{ y: '110%' }} animate={inView ? { y: 0 } : {}} transition={{ duration: 0.95, ease }}>
-              One click. Four layers.
-            </motion.h2>
-          </div>
-          <motion.p className="mt-4 font-sans" style={{ fontSize: 'clamp(0.82rem,1.05vw,0.95rem)', color: 'rgba(255,255,255,0.38)', lineHeight: 1.85 }}
-            initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}} transition={{ delay: 0.3, duration: 0.7 }}>
-            Watch a single user action travel through interface, service, data, and infrastructure.
-          </motion.p>
-        </motion.div>
+        <div className="mb-10 sm:mb-12 max-w-xl lab-morph-in">
+          <p className="eyebrow mb-4">How I work</p>
+          <h2 className="font-heading font-bold text-charcoal leading-none" style={{ fontSize: 'clamp(2rem,5vw,4.5rem)', letterSpacing: '-0.045em' }}>
+            Architecture is my craft.
+          </h2>
+          <p className="mt-4 font-sans text-graphite" style={{ fontSize: 'clamp(0.82rem,1.05vw,0.95rem)', lineHeight: 1.85 }}>
+            I think in full stacks — how a click moves from interface to service, data, and infrastructure. Every layer has to earn its place.
+          </p>
+        </div>
 
-        <div className="lab-glass lab-morph-in" style={{ padding: '8px', maxWidth: 640 }}>
+        <div className="lab-glass lab-morph-in lab-engineering-panel">
           <StoryEngineeringTrace />
         </div>
       </div>
@@ -317,107 +397,109 @@ function EngineeringBeat() {
 /* ══════════════════════════════════════════════════════════
    BEAT 4 · PRODUCT LAUNCH
 ══════════════════════════════════════════════════════════ */
-const SHOWCASE = [
-  {
-    id: 'ai', category: 'AI Products', accent: '#8b5cf6',
-    headline: 'Intelligence that ships.',
-    problem: 'Thousands of signals. Humans miss what matters.',
-    solution: 'Models detect patterns in noise and surface the decision — not more data.',
-    value: 'Teams act on insight instead of searching for it.',
-    Story: StoryAI,
-  },
-  {
-    id: 'erp', category: 'Enterprise Software', accent: '#38bdf8',
-    headline: 'Systems that work together.',
-    problem: 'One order touches five disconnected tools.',
-    solution: 'A single flow connects order, inventory, production, and shipment.',
-    value: 'Operations run as one system instead of five arguments.',
-    Story: StoryERP,
-  },
-  {
-    id: 'auto', category: 'Automation', accent: '#4ade80',
-    headline: 'Workflows that execute.',
-    problem: 'Skilled people routing work software should handle.',
-    solution: 'Triggers classify, route, and resolve — step by step, without supervision.',
-    value: 'Manual hours become automated milliseconds.',
-    Story: StoryAutomation,
-  },
-  {
-    id: 'cloud', category: 'Cloud Architecture', accent: '#f59e0b',
-    headline: 'Services that communicate.',
-    problem: 'A platform that cannot route requests reliably breaks at scale.',
-    solution: 'Authenticated requests flow through gateway, services, queue, and persistence.',
-    value: 'Infrastructure that stays coherent as the product grows.',
-    Story: StoryCloud,
-  },
-  {
-    id: 'saas', category: 'SaaS Products', accent: '#ec4899',
-    headline: 'Users who adopt.',
-    problem: 'Software nobody uses solves nothing.',
-    solution: 'Onboarding designed around signup, team invite, configuration, and first value.',
-    value: 'Products people actually integrate into their work.',
-    Story: StorySaaS,
-  },
-]
+const PROJECT_STORIES = {
+  'projectpilot': StorySaaS,
+  'manna-ai': StoryAI,
+  'gpu-conservation': StoryCloud,
+  'erp-platform': StoryERP,
+  'zarlss': StoryCloud,
+  'ruby-auto-parts': StoryAutomation,
+}
+
+const PROJECT_ACCENTS = {
+  'projectpilot': '#d4c4a8',
+  'manna-ai': '#8b5cf6',
+  'gpu-conservation': '#f59e0b',
+  'erp-platform': '#38bdf8',
+  'zarlss': '#ec4899',
+  'ruby-auto-parts': '#4ade80',
+}
+
+const PROJECT_HEADLINES = {
+  'projectpilot': 'The studio I founded.',
+  'manna-ai': 'AI I shipped to production.',
+  'gpu-conservation': 'Compute I optimized at scale.',
+  'erp-platform': 'Operations I unified for manufacturers.',
+  'zarlss': 'Enterprise SaaS I rebuilt.',
+  'ruby-auto-parts': 'Commerce I transformed for growth.',
+}
+
+const SHOWCASE = ['projectpilot', 'manna-ai', 'erp-platform', 'zarlss'].map((id) => {
+  const p = FEATURED_PROJECTS.find((x) => x.id === id)
+  return {
+    id: p.id,
+    project: p.name,
+    category: p.tagline,
+    accent: PROJECT_ACCENTS[p.id],
+    headline: PROJECT_HEADLINES[p.id],
+    problem: p.challenge,
+    solution: p.solution,
+    value: p.outcome,
+    Story: PROJECT_STORIES[p.id],
+    live: p.live,
+    github: p.github,
+  }
+})
 
 function ShowcasePanel({ item, index }) {
-  const [ref, inView] = useReveal(0.12)
   const isEven = index % 2 === 0
   const { Story } = item
 
   return (
-    <div ref={ref} className="lab-glass lab-morph-in relative overflow-hidden" style={{ marginBottom: 16 }}>
+    <div className="lab-glass lab-morph-in relative overflow-hidden" style={{ marginBottom: 16 }}>
       <div style={{ height: 2, background: `linear-gradient(90deg,${item.accent},transparent)` }} />
-      <div className={`grid lg:grid-cols-2 ${!isEven ? 'lg:direction-rtl' : ''}`}>
-        <motion.div className={`p-6 sm:p-8 ${isEven ? '' : 'lg:order-2'}`}
-          initial={{ opacity: 0, x: isEven ? -20 : 20 }}
-          animate={inView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.75, ease }}>
-          <div style={{ height: 'clamp(240px,32vh,320px)', borderRadius: 12, overflow: 'hidden' }}>
+      <div className="grid grid-cols-1 lg:grid-cols-2">
+        <div className={`p-4 sm:p-6 lg:p-8 ${isEven ? '' : 'lg:order-2'}`}>
+          <div className="lab-showcase-story">
             <Story />
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          className={`p-6 sm:p-8 flex flex-col justify-center ${isEven ? '' : 'lg:order-1'}`}
-          initial={{ opacity: 0, x: isEven ? 20 : -20 }}
-          animate={inView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.75, delay: 0.12, ease }}
-        >
-          <p className="font-mono uppercase mb-3" style={{ fontSize: '0.58rem', letterSpacing: '0.42em', color: `${item.accent}99` }}>{item.category}</p>
-          <h3 className="font-heading font-bold text-white mb-5" style={{ fontSize: 'clamp(1.5rem,2.8vw,2.5rem)', letterSpacing: '-0.04em', lineHeight: 1.15 }}>{item.headline}</h3>
+        <div className={`p-4 sm:p-6 lg:p-8 flex flex-col justify-center ${isEven ? '' : 'lg:order-1'}`}>
+          <p className="font-mono uppercase mb-2" style={{ fontSize: '0.58rem', letterSpacing: '0.42em', color: `${item.accent}99` }}>{item.category}</p>
+          <p className="font-heading font-bold text-champagne mb-3" style={{ fontSize: 'clamp(1.1rem,2vw,1.5rem)', letterSpacing: '-0.03em' }}>{item.project}</p>
+          <h3 className="font-heading font-bold text-charcoal mb-5" style={{ fontSize: 'clamp(1.35rem,2.5vw,2.25rem)', letterSpacing: '-0.04em', lineHeight: 1.15 }}>{item.headline}</h3>
           <div className="space-y-3">
-            {[['The problem', item.problem], ['The solution', item.solution], ['The value', item.value]].map(([l, t]) => (
+            {[['The challenge', item.problem], ['What I built', item.solution], ['The result', item.value]].map(([l, t]) => (
               <div key={l} style={{ borderLeft: `2px solid ${item.accent}30`, paddingLeft: 12 }}>
                 <p style={{ fontSize: '0.58rem', fontFamily: 'monospace', color: `${item.accent}80`, textTransform: 'uppercase', letterSpacing: '0.2em', marginBottom: 4 }}>{l}</p>
-                <p style={{ fontSize: 'clamp(0.78rem,1vw,0.875rem)', color: 'rgba(255,255,255,0.45)', lineHeight: 1.85 }}>{t}</p>
+                <p className="text-graphite/70" style={{ fontSize: 'clamp(0.78rem,1vw,0.875rem)', lineHeight: 1.85 }}>{t}</p>
               </div>
             ))}
           </div>
-        </motion.div>
+          {(item.live || item.github) && (
+            <div className="flex flex-wrap gap-3 mt-6">
+              {item.live && (
+                <a href={item.live} target="_blank" rel="noopener noreferrer" className="font-heading text-[10px] font-semibold uppercase tracking-widest text-charcoal link-underline">
+                  View live ↗
+                </a>
+              )}
+              {item.github && (
+                <a href={item.github} target="_blank" rel="noopener noreferrer" className="font-heading text-[10px] font-semibold uppercase tracking-widest text-graphite/60 hover:text-charcoal transition-colors">
+                  GitHub ↗
+                </a>
+              )}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   )
 }
 
 function ShowcaseBeat() {
-  const [ref, inView] = useReveal(0.08)
-
   return (
     <section id="showcase" data-beat="showcase" className="lab-beat lab-beat--overlap-deep">
       <div className="lab-beat__inner">
-        <motion.div ref={ref} className="mb-10 sm:mb-12 lab-morph-in">
-          <motion.p className="font-mono uppercase mb-4" style={{ fontSize: '0.58rem', letterSpacing: '0.42em', color: 'rgba(212,196,168,0.45)' }}
-            initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}} transition={{ duration: 0.7 }}>
-            Products launch
-          </motion.p>
-          <div style={{ overflow: 'hidden' }}>
-            <motion.h2 className="font-heading font-bold text-white leading-none" style={{ fontSize: 'clamp(2rem,5vw,4.5rem)', letterSpacing: '-0.045em' }}
-              initial={{ y: '110%' }} animate={inView ? { y: 0 } : {}} transition={{ duration: 0.95, ease }}>
-              They leave the lab.
-            </motion.h2>
-          </div>
-        </motion.div>
+        <div className="mb-10 sm:mb-12 lab-morph-in">
+          <p className="eyebrow mb-4">Selected work</p>
+          <h2 className="font-heading font-bold text-charcoal leading-none" style={{ fontSize: 'clamp(2rem,5vw,4.5rem)', letterSpacing: '-0.045em' }}>
+            Projects I've built.
+          </h2>
+          <p className="mt-4 font-sans text-graphite max-w-[44ch]" style={{ fontSize: 'clamp(0.82rem,1.05vw,0.95rem)', lineHeight: 1.85 }}>
+            Real products for real teams — from my own ventures to client platforms I've engineered end to end.
+          </p>
+        </div>
         {SHOWCASE.map((item, i) => <ShowcasePanel key={item.id} item={item} index={i} />)}
       </div>
     </section>
@@ -428,60 +510,50 @@ function ShowcaseBeat() {
    BEAT 5 · PRODUCT SCALES
 ══════════════════════════════════════════════════════════ */
 const IMPACTS = [
-  { headline: 'Disconnected tools become one flow.', body: 'When order, inventory, and production share a single pipeline, nothing gets lost between systems.', Story: StoryERP },
-  { headline: 'Manual routing becomes execution.', body: 'Workflows that classify and resolve without someone watching the inbox.', Story: StoryAutomation },
-  { headline: 'Noise becomes a decision.', body: 'Intelligence means surfacing what to do next — not displaying more metrics.', Story: StoryAI },
-  { headline: 'Architecture holds at scale.', body: 'Services that authenticate, queue, and persist — so the product survives growth.', Story: StoryCloud },
+  { headline: 'Clients get software that ships.', body: 'I\'ve delivered 20+ projects — from first commit to production deployment — without the hand-off chaos most teams expect.', Story: StoryERP },
+  { headline: 'Teams stop drowning in manual work.', body: 'Automation systems I\'ve built classify, route, and resolve work that used to eat hours every week.', Story: StoryAutomation },
+  { headline: 'Decisions surface faster.', body: 'AI products I\'ve engineered turn noisy data into clear next steps — not another dashboard nobody opens.', Story: StoryAI },
+  { headline: 'Architecture survives growth.', body: 'Platforms I design hold up when traffic, users, and complexity scale — because the foundation was intentional.', Story: StoryCloud },
 ]
 
-function ImpactCard({ item, index }) {
-  const [iref, iinView] = useReveal(0.2)
+function ImpactCard({ item }) {
   const { Story } = item
 
   return (
-    <motion.div
-      ref={iref}
+    <div
       className="lab-glass lab-morph-in"
       style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: 12 }}
-      initial={{ opacity: 0, y: 22 }}
-      animate={iinView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.7, delay: (index % 2) * 0.1, ease }}
     >
       <div style={{ height: 'clamp(160px,20vh,200px)', borderRadius: 8, overflow: 'hidden' }}>
         <Story compact />
       </div>
       <div>
-        <p style={{ fontFamily: 'Syne,sans-serif', fontWeight: 700, fontSize: 'clamp(0.9rem,1.3vw,1.1rem)', color: 'rgba(250,249,246,0.88)', letterSpacing: '-0.025em', marginBottom: 8, lineHeight: 1.25 }}>
+        <p className="font-heading font-bold text-charcoal" style={{ fontSize: 'clamp(0.9rem,1.3vw,1.1rem)', letterSpacing: '-0.025em', marginBottom: 8, lineHeight: 1.25 }}>
           {item.headline}
         </p>
-        <p style={{ fontSize: 'clamp(0.78rem,1vw,0.88rem)', color: 'rgba(255,255,255,0.40)', lineHeight: 1.9 }}>
+        <p className="text-graphite/70" style={{ fontSize: 'clamp(0.78rem,1vw,0.88rem)', lineHeight: 1.9 }}>
           {item.body}
         </p>
       </div>
-    </motion.div>
+    </div>
   )
 }
 
 function ImpactBeat() {
-  const [ref, inView] = useReveal(0.08)
-
   return (
     <section data-beat="impact" className="lab-beat lab-beat--overlap-deep">
       <div className="lab-beat__inner">
-        <motion.div ref={ref} className="mb-10 sm:mb-12 lab-morph-in">
-          <motion.p className="font-mono uppercase mb-4" style={{ fontSize: '0.58rem', letterSpacing: '0.42em', color: 'rgba(212,196,168,0.45)' }}
-            initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}} transition={{ duration: 0.7 }}>
-            Products scale
-          </motion.p>
-          <div style={{ overflow: 'hidden' }}>
-            <motion.h2 className="font-heading font-bold text-white leading-none" style={{ fontSize: 'clamp(2rem,5vw,4.5rem)', letterSpacing: '-0.045em' }}
-              initial={{ y: '110%' }} animate={inView ? { y: 0 } : {}} transition={{ duration: 0.95, ease }}>
-              Software that works.
-            </motion.h2>
-          </div>
-        </motion.div>
+        <div className="mb-10 sm:mb-12 lab-morph-in">
+          <p className="eyebrow mb-4">What clients get</p>
+          <h2 className="font-heading font-bold text-charcoal leading-none" style={{ fontSize: 'clamp(2rem,5vw,4.5rem)', letterSpacing: '-0.045em' }}>
+            Outcomes I deliver.
+          </h2>
+          <p className="mt-4 font-sans text-graphite max-w-[44ch]" style={{ fontSize: 'clamp(0.82rem,1.05vw,0.95rem)', lineHeight: 1.85 }}>
+            I partner with founders and growing businesses who need an engineer who thinks in products — not just tickets.
+          </p>
+        </div>
         <div className="grid sm:grid-cols-2 gap-5">
-          {IMPACTS.map((item, i) => <ImpactCard key={i} item={item} index={i} />)}
+          {IMPACTS.map((item, i) => <ImpactCard key={i} item={item} />)}
         </div>
       </div>
     </section>
@@ -492,60 +564,42 @@ function ImpactBeat() {
    BEAT 6 · THE FUTURE BEGINS
 ══════════════════════════════════════════════════════════ */
 function FutureBeat() {
-  const [ref, inView] = useReveal(0.15)
-  const [showCursor, setShowCursor] = useState(false)
-
-  useEffect(() => {
-    if (inView) {
-      const t = setTimeout(() => setShowCursor(true), 600)
-      return () => clearTimeout(t)
-    }
-  }, [inView])
-
   return (
     <section id="contact" data-beat="future" className="lab-beat" style={{ minHeight: '80vh', display: 'flex', alignItems: 'center' }}>
       <div className="lab-beat__inner w-full text-center">
-        <div ref={ref} className="lab-morph-in">
-          <motion.p className="font-mono uppercase mb-8" style={{ fontSize: '0.58rem', letterSpacing: '0.42em', color: 'rgba(212,196,168,0.45)' }}
-            initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}} transition={{ duration: 0.7 }}>
-            The future begins
-          </motion.p>
+        <div className="lab-morph-in">
+          <p className="eyebrow mb-8">Let's work together</p>
 
-          <motion.div className="mx-auto mb-10" style={{ width: 'min(400px,70vw)', height: 2, background: 'rgba(255,255,255,0.06)', borderRadius: 1 }}
-            initial={{ scaleX: 0 }} animate={inView ? { scaleX: 1 } : {}} transition={{ delay: 0.2, duration: 0.8, ease }} />
+          <div className="mx-auto mb-10 bg-charcoal/8" style={{ width: 'min(400px,70vw)', height: 2, borderRadius: 1 }} />
 
-          <div style={{ overflow: 'hidden' }} className="mb-3">
-            <motion.p className="font-heading font-bold" style={{ fontSize: 'clamp(0.85rem,1.2vw,1rem)', color: 'rgba(255,255,255,0.35)', letterSpacing: '0.02em' }}
-              initial={{ y: '110%' }} animate={inView ? { y: 0 } : {}} transition={{ duration: 0.8, delay: 0.3, ease }}>
-              Every finished product creates space for the next idea.
-              {showCursor && <span className="os-cursor" style={{ background: 'rgba(255,255,255,0.4)', marginLeft: 3 }} />}
-            </motion.p>
-          </div>
+          <p className="font-heading font-bold text-graphite/60 max-w-[36rem] mx-auto mb-3" style={{ fontSize: 'clamp(0.85rem,1.2vw,1rem)', letterSpacing: '0.02em', lineHeight: 1.75 }}>
+            I'm Mairaj — I build AI systems, automation platforms, and enterprise software for teams that need it done right.
+          </p>
 
-          {["What's the next", 'problem worth', 'solving?'].map((line, i) => (
-            <div key={i} style={{ overflow: 'hidden' }}>
-              <motion.h2 className="font-heading font-bold leading-none" style={{ fontSize: 'clamp(2.5rem,7vw,7rem)', letterSpacing: '-0.055em', color: i < 2 ? '#faf9f6' : 'rgba(255,255,255,0.18)' }}
-                initial={{ y: '110%' }} animate={inView ? { y: 0 } : {}} transition={{ duration: 1.0, ease, delay: 0.5 + i * 0.07 }}>
-                {line}
-              </motion.h2>
-            </div>
+          {['Got a product', 'worth building?', "Let's talk."].map((line, i) => (
+            <h2
+              key={i}
+              className={`font-heading font-bold leading-none ${i === 2 ? 'text-charcoal/25' : i === 1 ? 'font-serif italic font-normal text-champagne' : 'text-charcoal'}`}
+              style={{ fontSize: 'clamp(2.5rem,7vw,7rem)', letterSpacing: '-0.055em' }}
+            >
+              {line}
+            </h2>
           ))}
 
-          <motion.div className="flex flex-wrap justify-center gap-3 mt-12"
-            initial={{ opacity: 0, y: 16 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.9, ease }}>
-            <a href={`mailto:${EMAIL}`} style={{ background: '#4F7CFF', color: '#fff', minHeight: 50 }} className="inline-flex items-center justify-center font-heading font-semibold text-[11px] tracking-widest uppercase px-8 py-4 rounded-lg hover:opacity-90 transition-opacity">
+          <div className="lab-cta-stack flex flex-wrap justify-center gap-3 mt-10 sm:mt-12">
+            <a href={`mailto:${EMAIL}`} className="lab-btn-primary inline-flex items-center justify-center font-heading font-semibold text-[11px] tracking-widest uppercase px-8 py-4 rounded-lg bg-gradient-cta text-cream hover:opacity-90 transition-opacity min-h-[50px]">
               Start a Conversation
             </a>
-            <a href={GITHUB} target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,0.55)', borderColor: 'rgba(255,255,255,0.12)', minHeight: 50 }} className="inline-flex items-center justify-center font-heading font-semibold text-[11px] tracking-widest uppercase border px-8 py-4 rounded-lg hover:border-white/28 hover:text-white transition-all">
+            <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center font-heading font-semibold text-[11px] tracking-widest uppercase border border-charcoal/10 text-charcoal hover:border-charcoal/25 hover:text-graphite px-8 py-4 rounded-lg transition-all min-h-[50px]">
               GitHub
             </a>
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,0.55)', borderColor: 'rgba(255,255,255,0.12)', minHeight: 50 }} className="inline-flex items-center justify-center font-heading font-semibold text-[11px] tracking-widest uppercase border px-8 py-4 rounded-lg hover:border-white/28 hover:text-white transition-all">
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center font-heading font-semibold text-[11px] tracking-widest uppercase border border-charcoal/10 text-charcoal hover:border-charcoal/25 hover:text-graphite px-8 py-4 rounded-lg transition-all min-h-[50px]">
               LinkedIn
             </a>
-            <a href={PP} style={{ color: 'rgba(255,255,255,0.55)', borderColor: 'rgba(255,255,255,0.12)', minHeight: 50 }} className="inline-flex items-center justify-center font-heading font-semibold text-[11px] tracking-widest uppercase border px-8 py-4 rounded-lg hover:border-white/28 hover:text-white transition-all">
+            <a href={PP} className="inline-flex items-center justify-center font-heading font-semibold text-[11px] tracking-widest uppercase border border-charcoal/10 text-charcoal hover:border-charcoal/25 hover:text-graphite px-8 py-4 rounded-lg transition-all min-h-[50px]">
               ProjectPilot ↗
             </a>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
@@ -557,14 +611,29 @@ function FutureBeat() {
 ══════════════════════════════════════════════════════════ */
 export default function ProductLab() {
   const { rootRef, cameraRef, scrollProgress } = useLabScroll()
+  const { mobile, reducedMotion } = useDevice()
+  const parallax = !mobile && !reducedMotion
   const [progress, setProgress] = useState(0)
 
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
 
   useEffect(() => {
-    const unsub = scrollProgress.on('change', setProgress)
-    return unsub
+    let raf = 0
+    let latest = 0
+    const unsub = scrollProgress.on('change', (v) => {
+      latest = v
+      if (!raf) {
+        raf = requestAnimationFrame(() => {
+          setProgress(latest)
+          raf = 0
+        })
+      }
+    })
+    return () => {
+      unsub()
+      if (raf) cancelAnimationFrame(raf)
+    }
   }, [scrollProgress])
 
   const onMouseMove = useCallback((e) => {
@@ -580,7 +649,7 @@ export default function ProductLab() {
       <div ref={rootRef} className="relative z-[1]">
         <div ref={cameraRef} className="lab-camera">
           <main>
-            <StudioBeat onMouseMove={onMouseMove} />
+            <StudioBeat mouseX={mouseX} mouseY={mouseY} parallax={parallax} />
             <BeatBridge />
             <IdeasBeat />
             <BeatBridge />
@@ -594,11 +663,11 @@ export default function ProductLab() {
           </main>
 
           <footer className="lab-footer">
-            <p className="font-sans text-[11px]" style={{ color: 'rgba(255,255,255,0.20)' }}>
-              © 2026 Mairaj Shaik · <a href={PP} style={{ color: 'rgba(255,255,255,0.32)' }}>ProjectPilot</a>
+            <p className="font-sans text-[11px] text-graphite/50">
+              © 2026 Mairaj Shaik · <a href={PP} className="text-graphite/70 hover:text-charcoal transition-colors">ProjectPilot</a>
             </p>
-            <p className="font-heading text-[10px] font-semibold uppercase tracking-widest" style={{ color: 'rgba(212,196,168,0.28)' }}>
-              The Product Lab
+            <p className="font-heading text-[10px] font-semibold uppercase tracking-widest text-champagne/70">
+              AI Engineer &amp; Founder
             </p>
           </footer>
         </div>

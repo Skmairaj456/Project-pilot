@@ -35,7 +35,7 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-transform duration-300 pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-transform duration-500 ease-out pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] ${
         !headerVisible ? '-translate-y-full' : 'translate-y-0'
       } ${
         scrolled ? 'bg-platinum/98 backdrop-blur-md pb-2.5 sm:pb-3 border-b border-charcoal/[0.06]' : 'pb-4 sm:pb-5'

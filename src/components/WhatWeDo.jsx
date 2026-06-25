@@ -1,5 +1,4 @@
 import { useScrollReveal } from '../hooks/useScrollReveal'
-import { motion } from 'framer-motion'
 
 /* Conversion-focused services: outcomes, not just features. Learn More + hover. */
 const services = [
@@ -25,11 +24,8 @@ const services = [
   },
 ]
 
-const list = { visible: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } } }
-const listItem = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } } }
-
 export default function WhatWeDo() {
-  const ref = useScrollReveal({ y: 36, duration: 0.85 })
+  const ref = useScrollReveal({ y: 20 })
   return (
     <section
       ref={ref}
@@ -48,15 +44,9 @@ export default function WhatWeDo() {
           What we <span className="italic font-serif text-champagne">build.</span>
         </h2>
 
-        <motion.ul
-          className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"
-          initial="hidden"
-          variants={list}
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-        >
-          {services.map(({ title, description, href }) => (
-            <motion.li key={title} variants={listItem}>
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          {services.map(({ title, description }) => (
+            <li key={title}>
               <a
                 href="/book"
                 className="group block h-full rounded-xl card-soft p-6 sm:p-7 transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1 border-l-2 border-transparent hover:border-champagne focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne/50 focus-visible:ring-offset-2"
@@ -71,9 +61,9 @@ export default function WhatWeDo() {
                   Learn More <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
                 </span>
               </a>
-            </motion.li>
+            </li>
           ))}
-        </motion.ul>
+        </ul>
         <p className="mt-8">
           <a href="/book" className="font-heading text-[13px] font-semibold text-charcoal link-underline inline-block">
             Discuss your project →

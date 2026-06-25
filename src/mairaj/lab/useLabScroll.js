@@ -7,7 +7,6 @@ gsap.registerPlugin(ScrollTrigger)
 
 /**
  * Drives scroll progress + GSAP scrub animations for the continuous lab corridor.
- * No blur on content — opacity and position only.
  */
 export function useLabScroll() {
   const rootRef = useRef(null)
@@ -28,30 +27,19 @@ export function useLabScroll() {
     if (!rootRef.current || !cameraRef.current) return
 
     const ctx = gsap.context(() => {
-      gsap.to(cameraRef.current, {
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 1.4,
-        },
-        y: () => -window.innerHeight * 0.06,
-        ease: 'none',
-      })
-
       gsap.utils.toArray('.lab-morph-out').forEach((el) => {
+        if (el.closest('[data-beat="studio"]')) return
         gsap.fromTo(
           el,
-          { opacity: 1, scale: 1 },
+          { opacity: 1 },
           {
             opacity: 0,
-            scale: 0.96,
-            ease: 'power1.in',
+            ease: 'none',
             scrollTrigger: {
               trigger: el,
-              start: 'top 18%',
-              end: 'top -5%',
-              scrub: 1,
+              start: 'top 16%',
+              end: 'top -4%',
+              scrub: true,
             },
           }
         )
@@ -60,53 +48,39 @@ export function useLabScroll() {
       gsap.utils.toArray('.lab-morph-in').forEach((el) => {
         gsap.fromTo(
           el,
-          { opacity: 0, y: 40, scale: 0.98 },
+          { opacity: 0, y: 14 },
           {
             opacity: 1,
             y: 0,
-            scale: 1,
-            ease: 'power2.out',
+            ease: 'none',
             scrollTrigger: {
               trigger: el,
-              start: 'top 92%',
-              end: 'top 45%',
-              scrub: 1.2,
+              start: 'top 98%',
+              end: 'top 58%',
+              scrub: true,
             },
           }
         )
       })
 
-      const character = rootRef.current.querySelector('.lab-character')
-      if (character) {
-        gsap.to(character, {
-          opacity: 0,
-          y: -40,
-          scale: 0.96,
-          ease: 'power1.in',
-          scrollTrigger: {
-            trigger: character,
-            start: 'top top',
-            end: 'bottom 30%',
-            scrub: 1,
-          },
-        })
+      const studio = rootRef.current.querySelector('[data-beat="studio"]')
+      const studioFade = studio?.querySelector('.lab-studio-fade')
+      if (studio && studioFade) {
+        gsap.fromTo(
+          studioFade,
+          { opacity: 1 },
+          {
+            opacity: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: studio,
+              start: '58% top',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
+        )
       }
-
-      gsap.utils.toArray('.lab-floating-proto').forEach((el, i) => {
-        gsap.to(el, {
-          y: 120 + i * 30,
-          x: (i % 2 === 0 ? -1 : 1) * 40,
-          scale: 0.7,
-          opacity: 0,
-          ease: 'power1.inOut',
-          scrollTrigger: {
-            trigger: rootRef.current.querySelector('[data-beat="studio"]'),
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 1.5,
-          },
-        })
-      })
     }, rootRef)
 
     return () => ctx.revert()

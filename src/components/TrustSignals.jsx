@@ -30,7 +30,7 @@ const stats = [
 const clientStrip = ['AbhiBus', 'Britannia', 'EventHub', 'Delhivery', 'Urban Company']
 
 export default function TrustSignals() {
-  const ref = useScrollReveal({ y: 28, duration: 0.8 })
+  const ref = useScrollReveal({ y: 18 })
   const [activeIndex, setActiveIndex] = useState(0)
 
   useEffect(() => {

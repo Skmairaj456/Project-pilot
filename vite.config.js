@@ -12,22 +12,19 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          three: ['three', '@react-three/fiber', '@react-three/drei'],
           motion: ['framer-motion', 'gsap'],
         },
       },
     },
   },
-  // For SPA routing fallback
   configureServer(server) {
     return () => {
       server.middlewares.use((req, res, next) => {
-        // Serve index.html for all non-file routes (for SPA)
         if (!req.url.includes('.') && !req.url.startsWith('/api') && !req.url.startsWith('/@')) {
           req.url = '/index.html'
         }
         next()
       })
     }
-  }
+  },
 })

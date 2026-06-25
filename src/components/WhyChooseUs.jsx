@@ -1,5 +1,4 @@
 import { useScrollReveal } from '../hooks/useScrollReveal'
-import { motion } from 'framer-motion'
 
 /* Why Choose Us: differentiators focused on outcomes and reliability */
 const differentiators = [
@@ -21,11 +20,8 @@ const differentiators = [
   },
 ]
 
-const list = { visible: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } } }
-const listItem = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } } }
-
 export default function WhyChooseUs() {
-  const ref = useScrollReveal({ y: 36, duration: 0.85 })
+  const ref = useScrollReveal({ y: 20 })
   return (
     <section
       ref={ref}
@@ -44,15 +40,9 @@ export default function WhyChooseUs() {
           Why Clients <span className="italic font-serif text-champagne">Choose Us</span>
         </h2>
 
-        <motion.ul
-          className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"
-          initial="hidden"
-          variants={list}
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-        >
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {differentiators.map(({ title, description }) => (
-            <motion.li key={title} variants={listItem}>
+            <li key={title}>
               <div className="rounded-xl card-soft p-6 sm:p-7 h-full transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1 border-l-2 border-transparent hover:border-champagne">
                 <h3 className="font-heading text-lg sm:text-xl font-bold text-charcoal mt-0 mb-3 flex items-start gap-2">
                   <span className="text-champagne text-2xl leading-none mt-0.5 flex-shrink-0">✔</span>
@@ -62,9 +52,9 @@ export default function WhyChooseUs() {
                   {description}
                 </p>
               </div>
-            </motion.li>
+            </li>
           ))}
-        </motion.ul>
+        </ul>
       </div>
     </section>
   )

@@ -21,16 +21,6 @@ export const PROFILE = {
   resumeMail: 'skmairaj04@gmail.com?subject=Resume%20%E2%80%94%20Mairaj%20Shaik',
 }
 
-export const JOURNEY = [
-  { stage: 'Started Learning Development', detail: 'Built a foundation in how software works — languages, systems, and the discipline of shipping.', year: 'Foundation' },
-  { stage: 'Built Real Applications', detail: 'Moved from exercises to production apps with databases, APIs, deployments, and real users.', year: 'Execution' },
-  { stage: 'Worked With Clients', detail: 'Delivered 20+ projects across manufacturing, SaaS, e-commerce, and AI under real deadlines.', year: 'Impact' },
-  { stage: 'Built AI Systems', detail: 'ML pipelines, inference APIs, and automation agents engineered for production environments.', year: 'Intelligence' },
-  { stage: 'Designed Enterprise Platforms', detail: 'ERP systems, SaaS architectures, and multi-tenant platforms built for scale.', year: 'Architecture' },
-  { stage: 'Founded ProjectPilot', detail: 'Launched a studio to deliver premium software for startups and growing businesses.', year: 'Founder' },
-  { stage: 'Building Scalable Software Businesses', detail: 'Products, platforms, and companies designed to compound — engineering as a business lever.', year: 'Now' },
-]
-
 export const FEATURED_PROJECTS = [
   {
     id: 'projectpilot',
@@ -39,7 +29,7 @@ export const FEATURED_PROJECTS = [
     challenge: 'Growing businesses need software that converts and scales — not templates that impress in meetings but fail in production.',
     solution: 'Built a full-stack studio platform with immersive experiences, automation integrations, and a client delivery pipeline designed for outcomes.',
     architecture: 'React SPA → Vite → API integrations → booking & contact flows → deployment pipeline',
-    stack: ['React', 'Vite', 'Tailwind', 'Framer Motion', 'GSAP', 'Three.js'],
+    stack: ['React', 'Vite', 'Tailwind', 'Framer Motion', 'GSAP'],
     outcome: '20+ clients served · global delivery · AI-powered workflows',
     image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=85',
     github: 'https://github.com/Skmairaj456/Project-pilot',
@@ -107,28 +97,6 @@ export const FEATURED_PROJECTS = [
   },
 ]
 
-export const BUILDING_NOW = [
-  { name: 'ProjectPilot', status: 'Active', progress: 88, focus: 'Scaling AI integrations and premium client delivery', goal: 'Become the default engineering partner for ambitious founders', accent: 'champagne' },
-  { name: 'Zarlss', status: 'In Development', progress: 72, focus: 'Enterprise SaaS rebuild — real-time sync & multi-tenant architecture', goal: 'Ship enterprise-grade collaboration at startup velocity', accent: 'sand' },
-  { name: 'ERP Platform', status: 'Production', progress: 95, focus: 'Analytics module and automation for manufacturing clients', goal: 'Full operational intelligence in a single platform', accent: 'champagne' },
-  { name: 'AI Automation Systems', status: 'R&D', progress: 60, focus: 'Agent orchestration for operations and sales workflows', goal: 'Automate 80% of repetitive enterprise tasks', accent: 'sand' },
-]
-
-export const EXPERTISE = [
-  { id: 'ai', title: 'AI Systems', description: 'ML pipelines, inference serving, and intelligent automation built for production.', nodes: ['Data', 'Training', 'Inference', 'Monitor'] },
-  { id: 'automation', title: 'Automation Platforms', description: 'Workflow engines and AI agents that eliminate repetitive operational work.', nodes: ['Triggers', 'Engine', 'Agents', 'CRM'] },
-  { id: 'enterprise', title: 'Enterprise Software', description: 'Multi-tenant SaaS, RBAC, platforms for thousands of concurrent users.', nodes: ['Client', 'Gateway', 'Services', 'DB'] },
-  { id: 'erp', title: 'ERP Platforms', description: 'Unified inventory, orders, production, and reporting at scale.', nodes: ['UI', 'Modules', 'Events', 'Analytics'] },
-  { id: 'backend', title: 'Backend Architecture', description: 'High-performance APIs, real-time sync, data layers under load.', nodes: ['API', 'Queue', 'Cache', 'PostgreSQL'] },
-  { id: 'cloud', title: 'Cloud Infrastructure', description: 'Container orchestration, auto-scaling on AWS and Azure.', nodes: ['CDN', 'Containers', 'LB', 'Managed DB'] },
-  { id: 'api', title: 'API Ecosystems', description: 'REST, WebSocket, and integration layers connecting products to the world.', nodes: ['REST', 'WebSocket', 'Webhooks', 'Auth'] },
-]
-
-export const TECH_STACK = [
-  'Python', 'FastAPI', 'React', 'Next.js', 'TypeScript', 'PostgreSQL',
-  'Docker', 'AWS', 'Azure', 'TensorFlow', 'PyTorch',
-]
-
 export const ACHIEVEMENTS = [
   { value: 20, suffix: '+', label: 'Projects Delivered' },
   { value: 15, suffix: '+', label: 'Production Deployments' },
@@ -136,17 +104,3 @@ export const ACHIEVEMENTS = [
   { value: 6, suffix: '+', label: 'Software Products Created' },
   { value: 20, suffix: '+', label: 'Client Projects Completed' },
 ]
-
-export const FEATURED_REPOS = [
-  { name: 'Manna AI', description: 'Predictive intelligence with ML inference and natural language queries.', stack: ['Python', 'TensorFlow', 'FastAPI'], url: 'https://github.com/Skmairaj456', match: ['manna', 'ai'] },
-  { name: 'GPU Conservation', description: 'GPU monitoring and intelligent workload scheduling.', stack: ['Python', 'PyTorch', 'Docker'], url: 'https://github.com/Skmairaj456', match: ['gpu', 'conservation'] },
-  { name: 'ERP Model', description: 'Manufacturing ERP — inventory, orders, production, analytics.', stack: ['Python', 'FastAPI', 'PostgreSQL'], url: 'https://github.com/Skmairaj456', match: ['erp'] },
-]
-
-export const FOUNDER_STORY = {
-  problem: 'I watched businesses pay for software that looked good in pitches but failed in production. Websites that don\'t convert. Systems that don\'t scale.',
-  why: 'ProjectPilot started because ambitious teams deserve engineering quality without enterprise bureaucracy — startup speed, production discipline.',
-  vision: 'The engineering partner founders trust for their most critical software — then evolve into product companies that outlast any client engagement.',
-  mission: 'Ship production-grade systems. Every architectural decision should earn its place.',
-  future: 'Productized AI tools. Global reach. Software businesses that compound.',
-}

@@ -25,7 +25,7 @@ The build step generates `public/og-image.png` for social link previews. Regener
 
 ## Structure
 
-- **Landing (React)** — `index.html` loads the single-page app in `src/`. Sections: Hero, Positioning, Trusted By, What We Do, Why Choose Us, Selected Work, Case Studies, How We Work, Trust Signals, FAQ, CTA, Footer. Booking flow at `/book`.
+- **Landing (React)** — `index.html` loads the single-page app in `src/`. Sections: Hero, Positioning, Trusted By, What We Do, Why Choose Us, How We Work, Trust Signals, FAQ, CTA, Footer. Booking flow at `/book`. Portfolio at `/portfolio`.
 - **Static pages** — `public/contact.html`, `public/services.html`, `public/projects.html`, and `public/404.html`.
 
 ## SEO & sharing
@@ -37,5 +37,3 @@ Open Graph and Twitter Card meta tags are set on the homepage and static pages. 
 - React 18 + Vite 7
 - Tailwind CSS 3
 - Framer Motion + GSAP
-
-Typography: Instrument Serif (headings), DM Sans (body). Palette: platinum/cream backgrounds, charcoal text, sand/champagne accents.

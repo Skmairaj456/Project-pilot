@@ -3,7 +3,7 @@ import { useScrollReveal } from '../hooks/useScrollReveal'
 const sectors = ['Manufacturing', 'Distribution', 'Logistics', 'FMCG', 'Retail']
 
 export default function TrustedBy() {
-  const ref = useScrollReveal({ y: 20, duration: 0.6 })
+  const ref = useScrollReveal({ y: 16 })
   return (
     <section
       ref={ref}

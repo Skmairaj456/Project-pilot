@@ -1,5 +1,4 @@
 import { useScrollReveal } from '../hooks/useScrollReveal'
-import { motion } from 'framer-motion'
 
 const stats = [
   { value: '50+', label: 'Projects Delivered' },
@@ -8,7 +7,7 @@ const stats = [
 ]
 
 export default function Positioning() {
-  const ref = useScrollReveal({ y: 28, duration: 0.8 })
+  const ref = useScrollReveal({ y: 18 })
   return (
     <section
       ref={ref}
@@ -28,30 +27,19 @@ export default function Positioning() {
         <p className="font-heading text-[15px] sm:text-[16px] md:text-lg font-medium text-charcoal max-w-prose leading-relaxed mb-8 sm:mb-10 md:mb-12">
           We partner with startup founders and growing business owners who want smart websites and automation, not generic templates. One integrated team handles strategy, design, and build—so you get solutions that actually drive results.
         </p>
-        <motion.div
-          className="grid grid-cols-1 xs:grid-cols-2 md:flex md:flex-wrap gap-3 sm:gap-4 md:gap-5"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={{
-            visible: { transition: { staggerChildren: 0.1 } },
-            hidden: {},
-          }}
-        >
-          {stats.map(({ value, label }, i) => (
-            <motion.div
+        <div className="grid grid-cols-1 xs:grid-cols-2 md:flex md:flex-wrap gap-3 sm:gap-4 md:gap-5">
+          {stats.map(({ value, label }) => (
+            <div
               key={label}
-              variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="card-soft flex flex-col px-5 py-4 sm:px-7 sm:py-6 w-full min-w-0 md:min-w-[160px] transition-all duration-300 hover:shadow-card-hover hover:-translate-y-0.5 border-l-4 border-transparent hover:border-champagne"
             >
               <span className="font-heading text-2xl sm:text-3xl md:text-[2rem] font-bold text-charcoal tracking-tight leading-none">
                 {value}
               </span>
               <span className="font-sans text-graphite text-[13px] sm:text-[14px] mt-2">{label}</span>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

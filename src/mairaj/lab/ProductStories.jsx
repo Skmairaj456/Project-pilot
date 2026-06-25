@@ -9,7 +9,7 @@ import { motion, useInView } from 'framer-motion'
 
 const ease = [0.22, 1, 0.36, 1]
 
-function StoryShell({ children, label, problem, accent = '#4F7CFF' }) {
+function StoryShell({ children, label, problem, accent = '#d4c4a8' }) {
   return (
     <div className="product-story" style={{ '--story-accent': accent }}>
       <div className="product-story__header">
@@ -48,7 +48,7 @@ export function StoryAI({ compact = false }) {
       <StoryShell
         label="Pattern recognition"
         problem="Too many signals. Humans miss what matters."
-        accent="#8b5cf6"
+        accent="#c9b896"
       >
         <svg viewBox="0 0 320 140" className="product-story__svg" aria-hidden>
           {signals.map((s, i) => (
@@ -57,7 +57,7 @@ export function StoryAI({ compact = false }) {
               cx={`${s.x}%`}
               cy={`${s.y}%`}
               r={s.hot ? 5 : 3}
-              fill={step >= 1 && s.hot ? '#8b5cf6' : 'rgba(255,255,255,0.15)'}
+              fill={step >= 1 && s.hot ? '#c9b896' : 'rgba(26,26,26,0.12)'}
               animate={{
                 opacity: step === 0 ? 0.4 : step === 1 && s.hot ? 1 : step === 2 && s.hot ? 1 : 0.25,
                 scale: step >= 1 && s.hot ? [1, 1.3, 1] : 1,
@@ -68,7 +68,7 @@ export function StoryAI({ compact = false }) {
           {step >= 1 && (
             <motion.ellipse
               cx="55%" cy="45%" rx="28%" ry="32%"
-              fill="none" stroke="#8b5cf6" strokeWidth="1" strokeDasharray="4 3"
+              fill="none" stroke="#c9b896" strokeWidth="1" strokeDasharray="4 3"
               initial={{ opacity: 0 }} animate={{ opacity: step >= 1 ? 0.6 : 0 }}
             />
           )}
@@ -107,13 +107,13 @@ export function StoryERP({ compact = false }) {
       <StoryShell
         label="Unified operations"
         problem="Five tools. One order. Nothing connected."
-        accent="#38bdf8"
+        accent="#d4c4a8"
       >
         <div className="product-story__flow">
           <div className="product-story__flow-track" />
           <motion.div
             className="product-story__flow-pulse"
-            style={{ background: '#38bdf8' }}
+            style={{ background: '#d4c4a8' }}
             animate={{ left: `${ERP_NODES[step]?.x ?? 8}%` }}
             transition={{ duration: 0.6, ease }}
           />
@@ -121,7 +121,7 @@ export function StoryERP({ compact = false }) {
             <div
               key={node.id}
               className={`product-story__node ${i <= step ? 'product-story__node--active' : ''}`}
-              style={{ left: `${node.x}%`, '--node-color': '#38bdf8' }}
+              style={{ left: `${node.x}%`, '--node-color': '#d4c4a8' }}
             >
               <div className="product-story__node-dot" />
               <span className="product-story__node-label">{node.label}</span>
@@ -154,14 +154,14 @@ export function StoryAutomation({ compact = false }) {
       <StoryShell
         label="Workflow execution"
         problem="People routing work that software should handle."
-        accent="#4ade80"
+        accent="#c9b896"
       >
         <div className="product-story__pipeline">
           {AUTO_STEPS.map((s, i) => (
             <motion.div
               key={s.label}
               className={`product-story__step ${i === step ? 'product-story__step--running' : ''} ${i < step ? 'product-story__step--done' : ''}`}
-              style={{ '--step-color': '#4ade80' }}
+              style={{ '--step-color': '#c9b896' }}
             >
               <div className="product-story__step-indicator">
                 {i < step ? '✓' : i === step ? '●' : '○'}
@@ -213,7 +213,7 @@ export function StoryCloud({ compact = false }) {
       <StoryShell
         label="Service mesh"
         problem="Services that can't talk break at scale."
-        accent="#f59e0b"
+        accent="#d4c4a8"
       >
         <div className="product-story__mesh">
           {CLOUD_NODES.map((node) => (
@@ -223,7 +223,7 @@ export function StoryCloud({ compact = false }) {
               style={{
                 gridRow: node.row + 1,
                 gridColumn: node.col + 1,
-                '--node-color': '#f59e0b',
+                '--node-color': '#d4c4a8',
               }}
             >
               {node.label}
@@ -258,7 +258,7 @@ export function StorySaaS({ compact = false }) {
       <StoryShell
         label="User journey"
         problem="Software nobody adopts solves nothing."
-        accent="#ec4899"
+        accent="#c9b896"
       >
         <div className="product-story__saas">
           <div className="product-story__saas-users">
@@ -266,7 +266,7 @@ export function StorySaaS({ compact = false }) {
               <div
                 key={u}
                 className={`product-story__avatar ${SAAS_STAGES[step]?.user === u || (step >= 1 && u !== 'A') ? 'product-story__avatar--active' : ''}`}
-                style={{ '--avatar-color': u === 'A' ? '#4F7CFF' : u === 'B' ? '#8b5cf6' : '#ec4899' }}
+                style={{ '--avatar-color': u === 'A' ? '#d4c4a8' : u === 'B' ? '#c9b896' : '#e8e2d9' }}
               >
                 {u}
               </div>
@@ -300,7 +300,7 @@ export function StoryEngineeringTrace() {
       <StoryShell
         label="Request trace"
         problem="Where does a click actually go?"
-        accent="#4F7CFF"
+        accent="#d4c4a8"
       >
         <div className="product-story__trace">
           {TRACE_STEPS.map((t, i) => (

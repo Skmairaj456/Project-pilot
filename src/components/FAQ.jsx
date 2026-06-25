@@ -25,7 +25,7 @@ const faqs = [
 ]
 
 export default function FAQ() {
-  const ref = useScrollReveal({ y: 24, duration: 0.7 })
+  const ref = useScrollReveal({ y: 16 })
   const [openIndex, setOpenIndex] = useState(null)
 
   return (
