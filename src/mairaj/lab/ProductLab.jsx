@@ -331,17 +331,19 @@ function ProductCard({ item }) {
 
   return (
     <motion.div
-      className="lab-glass lab-morph-in"
-      style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}
+      className="lab-glass lab-morph-in lab-portfolio-card lab-product-card"
       whileHover={{ y: -4, transition: { duration: 0.25 } }}
     >
-      <div style={{ height: 2, background: `linear-gradient(90deg,${item.accent},transparent)` }} />
-      <div style={{ padding: '10px 10px 0', height: 'clamp(180px, 28vw, 250px)', flexShrink: 0 }}>
+      <div
+        className="lab-portfolio-card__accent"
+        style={{ background: `linear-gradient(90deg,${item.accent},transparent)` }}
+      />
+      <div className="lab-portfolio-card__viz lab-product-card__story">
         <Story />
       </div>
-      <div style={{ padding: '4px 16px 18px' }}>
-        <p style={{ fontSize: 'clamp(0.85rem,1.2vw,1rem)', fontWeight: 700, color: item.accent, marginBottom: 5, letterSpacing: '-0.02em', fontFamily: 'Syne,sans-serif' }}>{item.label}</p>
-        <p className="text-graphite/70" style={{ fontSize: 'clamp(0.7rem,0.88vw,0.78rem)', lineHeight: 1.75 }}>{item.desc}</p>
+      <div className="lab-portfolio-card__content lab-product-card__body">
+        <p className="lab-product-card__title" style={{ color: item.accent }}>{item.label}</p>
+        <p className="lab-product-card__desc text-graphite/70">{item.desc}</p>
       </div>
     </motion.div>
   )
@@ -361,7 +363,7 @@ function IdeasBeat() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 lab-ideas-grid">
           {PRODUCT_ITEMS.map((item) => <ProductCard key={item.id} item={item} />)}
         </div>
       </div>
@@ -386,7 +388,7 @@ function EngineeringBeat() {
           </p>
         </div>
 
-        <div className="lab-glass lab-morph-in lab-engineering-panel">
+        <div className="lab-glass lab-morph-in lab-portfolio-card lab-engineering-panel">
           <StoryEngineeringTrace />
         </div>
       </div>
@@ -446,16 +448,19 @@ function ShowcasePanel({ item, index }) {
   const { Story } = item
 
   return (
-    <div className="lab-glass lab-morph-in relative overflow-hidden" style={{ marginBottom: 16 }}>
-      <div style={{ height: 2, background: `linear-gradient(90deg,${item.accent},transparent)` }} />
-      <div className="grid grid-cols-1 lg:grid-cols-2">
-        <div className={`p-4 sm:p-6 lg:p-8 ${isEven ? '' : 'lg:order-2'}`}>
-          <div className="lab-showcase-story">
+    <div className="lab-glass lab-morph-in lab-portfolio-card lab-showcase-card" style={{ marginBottom: 16 }}>
+      <div
+        className="lab-portfolio-card__accent"
+        style={{ background: `linear-gradient(90deg,${item.accent},transparent)` }}
+      />
+      <div className="grid grid-cols-1 lg:grid-cols-2 lab-showcase-card__grid">
+        <div className={`lab-showcase-card__viz-col p-4 sm:p-6 lg:p-8 ${isEven ? '' : 'lg:order-2'}`}>
+          <div className="lab-showcase-story lab-showcase-card__viz">
             <Story />
           </div>
         </div>
 
-        <div className={`p-4 sm:p-6 lg:p-8 flex flex-col justify-center ${isEven ? '' : 'lg:order-1'}`}>
+        <div className={`lab-showcase-card__content-col p-4 sm:p-6 lg:p-8 flex flex-col justify-center ${isEven ? '' : 'lg:order-1'}`}>
           <p className="font-mono uppercase mb-2" style={{ fontSize: '0.58rem', letterSpacing: '0.42em', color: `${item.accent}99` }}>{item.category}</p>
           <p className="font-heading font-bold text-champagne mb-3" style={{ fontSize: 'clamp(1.1rem,2vw,1.5rem)', letterSpacing: '-0.03em' }}>{item.project}</p>
           <h3 className="font-heading font-bold text-charcoal mb-5" style={{ fontSize: 'clamp(1.35rem,2.5vw,2.25rem)', letterSpacing: '-0.04em', lineHeight: 1.15 }}>{item.headline}</h3>
@@ -520,20 +525,13 @@ function ImpactCard({ item }) {
   const { Story } = item
 
   return (
-    <div
-      className="lab-glass lab-morph-in"
-      style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: 12 }}
-    >
-      <div style={{ height: 'clamp(160px,20vh,200px)', borderRadius: 8, overflow: 'hidden' }}>
+    <div className="lab-glass lab-morph-in lab-portfolio-card lab-impact-card">
+      <div className="lab-portfolio-card__viz lab-impact-card__viz">
         <Story compact />
       </div>
-      <div>
-        <p className="font-heading font-bold text-charcoal" style={{ fontSize: 'clamp(0.9rem,1.3vw,1.1rem)', letterSpacing: '-0.025em', marginBottom: 8, lineHeight: 1.25 }}>
-          {item.headline}
-        </p>
-        <p className="text-graphite/70" style={{ fontSize: 'clamp(0.78rem,1vw,0.88rem)', lineHeight: 1.9 }}>
-          {item.body}
-        </p>
+      <div className="lab-portfolio-card__content lab-impact-card__body">
+        <p className="lab-impact-card__title">{item.headline}</p>
+        <p className="lab-portfolio-card__desc lab-impact-card__desc text-graphite/70">{item.body}</p>
       </div>
     </div>
   )

@@ -768,15 +768,99 @@ main blockquote {
   display: block;
 }
 
+/* ── Portfolio cards — desktop layout locked at 768px+ ── */
+.lab-portfolio-card__accent {
+  height: 2px;
+  flex-shrink: 0;
+}
+
 .lab-showcase-story {
-  height: clamp(220px, 42vw, 320px);
   border-radius: 12px;
-  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .lab-showcase-story {
+    height: clamp(220px, 42vw, 320px);
+    overflow: hidden;
+  }
+
+  .lab-engineering-panel {
+    padding: 8px;
+    max-width: 640px;
+    width: 100%;
+  }
+
+  .lab-product-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lab-product-card__story {
+    padding: 10px 10px 0;
+    height: clamp(180px, 28vw, 250px);
+    flex-shrink: 0;
+  }
+
+  .lab-product-card__body {
+    padding: 4px 16px 18px;
+  }
+
+  .lab-product-card__title {
+    font-size: clamp(0.85rem, 1.2vw, 1rem);
+    font-weight: 700;
+    margin: 0 0 5px;
+    letter-spacing: -0.02em;
+    font-family: Syne, sans-serif;
+  }
+
+  .lab-product-card__desc {
+    font-size: clamp(0.7rem, 0.88vw, 0.78rem);
+    line-height: 1.75;
+    margin: 0;
+  }
+
+  .lab-impact-card {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .lab-impact-card__viz {
+    height: clamp(160px, 20vh, 200px);
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .lab-impact-card__body {
+    padding: 0;
+  }
+
+  .lab-impact-card__title {
+    font-family: Syne, sans-serif;
+    font-weight: 700;
+    color: #1a1a1a;
+    font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+    letter-spacing: -0.025em;
+    margin: 0 0 8px;
+    line-height: 1.25;
+  }
+
+  .lab-impact-card__desc {
+    font-size: clamp(0.78rem, 1vw, 0.88rem);
+    line-height: 1.9;
+    margin: 0;
+  }
+
+  .lab-showcase-card {
+    position: relative;
+    overflow: hidden;
+  }
 }
 
 .lab-engineering-panel {
-  padding: 8px;
-  max-width: 640px;
   width: 100%;
 }
 
@@ -836,6 +920,141 @@ main blockquote {
   .lab-bridge {
     height: clamp(40px, 7vh, 72px);
     margin: -1.5rem 0;
+  }
+
+  /* Portfolio cards — auto-height flex column, no overlap */
+  .lab-portfolio-card {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .lab-product-card__story,
+  .lab-impact-card__viz {
+    height: auto;
+    min-height: 0;
+    flex-shrink: 0;
+    overflow: visible;
+    border-radius: 0;
+    padding: 24px 24px 0;
+  }
+
+  .lab-product-card__body,
+  .lab-impact-card__body {
+    padding: 0 24px 24px;
+  }
+
+  .lab-product-card__title,
+  .lab-impact-card__title {
+    margin: 32px 0 0;
+    font-family: Syne, sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.9rem, 4.2vw, 1rem);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .lab-impact-card__title {
+    color: #1a1a1a;
+    font-size: clamp(0.95rem, 4.5vw, 1.1rem);
+    letter-spacing: -0.025em;
+  }
+
+  .lab-product-card__desc,
+  .lab-impact-card__desc {
+    margin: 16px 0 0;
+    font-size: clamp(0.78rem, 3.6vw, 0.88rem);
+    line-height: 1.75;
+  }
+
+  .lab-impact-card__desc {
+    line-height: 1.9;
+  }
+
+  .lab-impact-card {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .lab-showcase-card {
+    overflow: visible;
+  }
+
+  .lab-showcase-story {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .lab-showcase-card__viz-col {
+    padding: 24px 24px 0 !important;
+  }
+
+  .lab-showcase-card__content-col {
+    padding: 32px 24px 24px !important;
+  }
+
+  .lab-engineering-panel {
+    padding: 24px;
+    max-width: none;
+  }
+
+  .lab-ideas-grid {
+    gap: 1.25rem;
+  }
+
+  .lab-portfolio-card .product-story {
+    height: auto;
+    overflow: visible;
+  }
+
+  .lab-portfolio-card .product-story__canvas {
+    flex: none;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .lab-portfolio-card .product-story--compact .product-story__canvas {
+    min-height: 0;
+  }
+
+  .lab-portfolio-card .product-story__svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 72px;
+  }
+
+  .lab-portfolio-card .product-story__flow {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 10px;
+    margin-bottom: 8px;
+  }
+
+  .lab-portfolio-card .product-story__flow-track,
+  .lab-portfolio-card .product-story__flow-pulse {
+    display: none;
+  }
+
+  .lab-portfolio-card .product-story__node {
+    position: static;
+    transform: none;
+    width: auto;
+  }
+
+  .lab-portfolio-card .product-story__mesh {
+    min-height: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 8px;
   }
 }
 
