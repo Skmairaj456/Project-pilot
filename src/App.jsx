@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import ScrollProgress from './components/ScrollProgress'
 import Header from './components/Header'
 import Hero from './components/Hero'
@@ -6,8 +6,6 @@ import Positioning from './components/Positioning'
 import TrustedBy from './components/TrustedBy'
 import WhatWeDo from './components/WhatWeDo'
 import WhyChooseUs from './components/WhyChooseUs'
-import SelectedWork from './components/SelectedWork'
-import CaseStudies from './components/CaseStudies'
 import HowWeWork from './components/HowWeWork'
 import TrustSignals from './components/TrustSignals'
 import FAQ from './components/FAQ'
@@ -16,18 +14,21 @@ import Footer from './components/Footer'
 import BackToTop from './components/BackToTop'
 import BookingForm from './components/BookingForm'
 
+const PortfolioShowcase = lazy(() => import('./portfolio/PortfolioShowcase'))
+const MairajPortfolio = lazy(() => import('./mairaj/MairajPortfolio'))
+
+function getPageFromPath(path) {
+  if (path === '/book' || path === '/book/') return 'book'
+  if (path === '/portfolio' || path === '/portfolio/') return 'portfolio'
+  return 'home'
+}
+
 export default function App() {
   const [currentPage, setCurrentPage] = useState('home')
 
   useEffect(() => {
-    // Handle route changes
     const handleRoute = () => {
-      const path = window.location.pathname
-      if (path === '/book' || path === '/book/') {
-        setCurrentPage('book')
-      } else {
-        setCurrentPage('home')
-      }
+      setCurrentPage(getPageFromPath(window.location.pathname))
       window.scrollTo(0, 0)
     }
 
@@ -38,17 +39,21 @@ export default function App() {
 
   const navigate = (path) => {
     window.history.pushState(null, '', path)
-    setCurrentPage(path === '/book' ? 'book' : 'home')
+    setCurrentPage(getPageFromPath(path))
     window.scrollTo(0, 0)
   }
 
-  // Intercept link clicks
   useEffect(() => {
     const handleLinkClick = (e) => {
       const link = e.target.closest('a')
-      if (link && (link.href.endsWith('/book') || link.pathname === '/book')) {
+      if (!link) return
+      const path = link.pathname
+      if (path === '/book' || path === '/book/') {
         e.preventDefault()
         navigate('/book')
+      } else if (path === '/portfolio' || path === '/portfolio/') {
+        e.preventDefault()
+        navigate('/portfolio')
       }
     }
 
@@ -67,6 +72,14 @@ export default function App() {
     )
   }
 
+  if (currentPage === 'portfolio') {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-mairaj-void" aria-hidden />}>
+        <MairajPortfolio />
+      </Suspense>
+    )
+  }
+
   return (
     <>
       <ScrollProgress />
@@ -77,8 +90,9 @@ export default function App() {
         <TrustedBy />
         <WhatWeDo />
         <WhyChooseUs />
-        <SelectedWork />
-        <CaseStudies />
+        <Suspense fallback={<div className="min-h-[40vh] bg-portfolio-void" aria-hidden />}>
+          <PortfolioShowcase />
+        </Suspense>
         <HowWeWork />
         <TrustSignals />
         <FAQ />

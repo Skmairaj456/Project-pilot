@@ -217,6 +217,99 @@ main blockquote {
   animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* ── Portfolio showcase (dark luxury) ── */
+.portfolio-showcase {
+  --portfolio-glow: rgba(59, 130, 246, 0.15);
+}
+
+.portfolio-glass {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.portfolio-eyebrow {
+  @apply font-heading uppercase font-semibold;
+  color: #3b82f6;
+  font-size: 0.6875rem;
+  letter-spacing: 0.25em;
+}
+
+.portfolio-gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, #8b9dc3 50%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.portfolio-hero-glow {
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 40%, rgba(59, 130, 246, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 80% 60%, rgba(139, 92, 246, 0.08) 0%, transparent 70%);
+}
+
+.portfolio-radial-glow {
+  background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(59, 130, 246, 0.06) 0%, transparent 70%);
+}
+
+.portfolio-mobile-bg {
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+    #050508;
+}
+
+.portfolio-btn-primary {
+  @apply inline-flex items-center justify-center font-heading font-semibold text-[13px] tracking-wide transition-all duration-300;
+  @apply bg-white hover:bg-white/90;
+  color: #050508;
+  @apply px-8 py-4;
+  min-height: 52px;
+  letter-spacing: 0.06em;
+  border-radius: 2px;
+}
+
+.portfolio-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(255, 255, 255, 0.12);
+}
+
+.portfolio-btn-outline {
+  @apply inline-flex items-center justify-center font-heading font-semibold text-[13px] tracking-wide transition-all duration-300;
+  @apply bg-transparent text-white border border-white/20 hover:border-white/40 hover:bg-white/5;
+  @apply px-8 py-4;
+  min-height: 52px;
+  letter-spacing: 0.06em;
+  border-radius: 2px;
+}
+
+.portfolio-btn-outline:hover {
+  transform: translateY(-2px);
+}
+
+.portfolio-showcase :focus-visible {
+  outline: 2px solid rgba(59, 130, 246, 0.6);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-showcase * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
 /* Creative type: gradient text */
 .text-gradient-hero {
   background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 40%, #c9b896 100%);
@@ -230,4 +323,702 @@ main blockquote {
   -webkit-text-stroke: 2px currentColor;
   -webkit-text-fill-color: transparent;
   paint-order: stroke fill;
+}
+
+/* ── Compositor-thread particle animations (no JS per frame) ── */
+@keyframes particleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes particleFloatFg {
+  0%, 100% { transform: translate(0px, 0px); }
+  50%       { transform: translate(3px, -7px); }
+}
+
+/* ── Portfolio page utility ── */
+.portfolio-page {
+  overflow-x: hidden;
+}
+
+.portfolio-page section {
+  overflow-x: hidden;
+}
+
+/* ── Mairaj OS ── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes progressFill {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+.os-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 1em;
+  background: currentColor;
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+  margin-left: 2px;
+}
+
+.os-window {
+  background: rgba(12,16,26,0.85);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 0.5px rgba(255,255,255,0.05);
+}
+
+.os-chrome {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.02);
+}
+
+.os-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.os-path {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.05em;
+  flex: 1;
+  text-align: center;
+}
+
+.os-status-bar {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: rgba(5,8,22,0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  user-select: none;
+}
+
+/* ── The Product Lab — continuous environment ── */
+.lab-experience {
+  position: relative;
+  background: #050810;
+  color: #fff;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.lab-environment {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.lab-environment__base {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(79, 124, 255, 0.04) 0%, transparent 55%),
+    #050810;
+}
+
+.lab-environment__floor {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -5%;
+  height: 55vh;
+  background:
+    linear-gradient(to bottom, transparent 0%, rgba(79, 124, 255, 0.02) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 72px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 72px
+    );
+  transform: perspective(600px) rotateX(68deg);
+  transform-origin: center bottom;
+  mask-image: linear-gradient(to top, black 15%, transparent 85%);
+  -webkit-mask-image: linear-gradient(to top, black 15%, transparent 85%);
+}
+
+.lab-environment__glow {
+  position: absolute;
+  width: min(70vw, 900px);
+  height: min(60vh, 700px);
+  border-radius: 50%;
+  /* Atmospheric only — distant background, max 4px */
+  filter: blur(4px);
+  will-change: transform;
+}
+
+.lab-environment__glow--warm {
+  left: 5%;
+}
+
+.lab-environment__glow--cool {
+  right: 0;
+}
+
+.lab-environment__corridor {
+  position: absolute;
+  right: 8%;
+  width: 1px;
+  height: 40vh;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(79, 124, 255, 0.25) 30%,
+    rgba(212, 196, 168, 0.15) 70%,
+    transparent 100%
+  );
+  box-shadow: 0 0 24px rgba(79, 124, 255, 0.12);
+  will-change: top;
+}
+
+.lab-environment__particles {
+  position: absolute;
+  inset: 0;
+}
+
+.lab-environment__particles--fg {
+  z-index: 2;
+}
+
+.lab-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(79, 124, 255, 0.55);
+  animation: particleFloat infinite ease-in-out;
+  will-change: transform;
+}
+
+.lab-particle--fg {
+  background: rgba(212, 196, 168, 0.45);
+  animation-name: particleFloatFg;
+}
+
+.lab-environment__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 75% 65% at 50% 50%, transparent 35%, rgba(3, 5, 10, 0.65) 100%);
+}
+
+.lab-environment__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Camera wrapper — subtle scroll travel */
+.lab-camera {
+  position: relative;
+  z-index: 1;
+  will-change: transform;
+}
+
+/* Content must stay razor sharp — no DOF on UI */
+.lab-camera,
+.lab-beat,
+.lab-beat__inner,
+.lab-glass,
+.lab-character,
+.lab-character img,
+.lab-floating-proto {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Beats — transparent, overlapping, no section walls */
+.lab-beat {
+  position: relative;
+  background: transparent;
+  padding: clamp(64px, 10vh, 120px) clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(-12vh, -10vw, -80px);
+}
+
+.lab-beat:first-child {
+  margin-top: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: clamp(96px, 14vh, 140px);
+}
+
+.lab-beat--overlap-deep {
+  margin-top: clamp(-18vh, -14vw, -120px);
+}
+
+.lab-beat__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Sharp panels — solid surface, no backdrop blur on content */
+.lab-glass {
+  background: rgba(10, 12, 20, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+}
+
+/* Morph bridge — fades between beats */
+.lab-bridge {
+  position: relative;
+  height: clamp(60px, 10vh, 120px);
+  margin: clamp(-8vh, -6vw, -48px) 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lab-bridge__line {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(79, 124, 255, 0.2) 40%,
+    rgba(139, 92, 246, 0.15) 60%,
+    transparent
+  );
+  opacity: 0.6;
+}
+
+/* Scroll progress rail */
+.lab-progress {
+  position: fixed;
+  left: clamp(12px, 2vw, 24px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.lab-progress__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.lab-progress__dot--active {
+  background: rgba(79, 124, 255, 0.85);
+  box-shadow: 0 0 8px rgba(79, 124, 255, 0.5);
+  transform: scale(1.4);
+}
+
+.lab-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 1.25rem clamp(1.5rem, 4vw, 4rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.5s ease, backdrop-filter 0.5s ease;
+}
+
+.lab-nav--scrolled {
+  background: rgba(5, 8, 16, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.lab-footer {
+  position: relative;
+  z-index: 2;
+  padding: 2rem clamp(1.5rem, 4vw, 4rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+}
+
+@media (max-width: 640px) {
+  .lab-progress {
+    display: none;
+  }
+  .lab-beat {
+    margin-top: clamp(-6vh, -8vw, -40px);
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-particle {
+    animation: none;
+  }
+  .lab-camera {
+    transform: none !important;
+  }
+}
+
+/* ── Product stories — engineering narratives, not fake UI ── */
+.product-story {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #0a0c14;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.product-story--compact .product-story__canvas {
+  min-height: 120px;
+}
+
+.product-story__header {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.product-story__label {
+  font-family: Syne, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.product-story__problem {
+  font-size: 8px;
+  color: rgba(255, 255, 255, 0.38);
+  line-height: 1.5;
+}
+
+.product-story__canvas {
+  flex: 1;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 160px;
+}
+
+.product-story__svg {
+  width: 100%;
+  height: 80px;
+}
+
+.product-story__caption {
+  margin-top: 10px;
+  font-size: 9px;
+  font-family: ui-monospace, monospace;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.5;
+}
+
+/* ERP flow */
+.product-story__flow {
+  position: relative;
+  height: 72px;
+  margin-bottom: 8px;
+}
+
+.product-story__flow-track {
+  position: absolute;
+  top: 14px;
+  left: 5%;
+  right: 5%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.product-story__flow-pulse {
+  position: absolute;
+  top: 10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.product-story__node {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  text-align: center;
+  width: 22%;
+}
+
+.product-story__node-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin: 0 auto 6px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.product-story__node--active .product-story__node-dot {
+  background: var(--node-color);
+  border-color: var(--node-color);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--node-color) 50%, transparent);
+}
+
+.product-story__node-label {
+  font-size: 7.5px;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.35;
+  display: block;
+}
+
+.product-story__node--active .product-story__node-label {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Automation pipeline */
+.product-story__pipeline {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.product-story__step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.product-story__step--running {
+  border-color: color-mix(in srgb, var(--step-color) 40%, transparent);
+  background: color-mix(in srgb, var(--step-color) 8%, transparent);
+}
+
+.product-story__step--done {
+  opacity: 0.55;
+}
+
+.product-story__step-indicator {
+  font-size: 10px;
+  font-family: ui-monospace, monospace;
+  color: var(--step-color);
+  width: 14px;
+  flex-shrink: 0;
+}
+
+.product-story__step-label {
+  font-size: 9px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0;
+}
+
+.product-story__step-detail {
+  font-size: 8px;
+  font-family: ui-monospace, monospace;
+  color: rgba(255, 255, 255, 0.4);
+  margin: 2px 0 0;
+}
+
+/* Cloud mesh */
+.product-story__mesh {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 8px;
+  position: relative;
+  min-height: 90px;
+}
+
+.product-story__mesh-node {
+  font-size: 7.5px;
+  font-weight: 600;
+  text-align: center;
+  padding: 8px 4px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.45);
+  transition: border-color 0.25s, background 0.25s, color 0.25s;
+}
+
+.product-story__mesh-node--active {
+  border-color: color-mix(in srgb, var(--node-color) 50%, transparent);
+  background: color-mix(in srgb, var(--node-color) 12%, transparent);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* SaaS users */
+.product-story__saas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.product-story__saas-users {
+  display: flex;
+  gap: 10px;
+}
+
+.product-story__avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: Syne, sans-serif;
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.35);
+  transition: border-color 0.3s, background 0.3s, color 0.3s, transform 0.3s;
+}
+
+.product-story__avatar--active {
+  border-color: var(--avatar-color);
+  background: color-mix(in srgb, var(--avatar-color) 15%, transparent);
+  color: #fff;
+  transform: scale(1.08);
+}
+
+.product-story__saas-action {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 4px;
+}
+
+.product-story__saas-state {
+  font-size: 8px;
+  font-family: ui-monospace, monospace;
+  color: rgba(236, 72, 153, 0.85);
+  margin: 0;
+}
+
+/* Engineering trace */
+.product-story__trace {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.product-story__trace-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  position: relative;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.product-story__trace-row--active {
+  border-color: rgba(79, 124, 255, 0.35);
+  background: rgba(79, 124, 255, 0.06);
+}
+
+.product-story__trace-row--done {
+  opacity: 0.5;
+}
+
+.product-story__trace-layer {
+  font-size: 7.5px;
+  font-family: ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #4F7CFF;
+  width: 72px;
+  flex-shrink: 0;
+}
+
+.product-story__trace-event {
+  font-size: 8.5px;
+  color: rgba(255, 255, 255, 0.55);
+  flex: 1;
+}
+
+.product-story__trace-ping {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4F7CFF;
+  flex-shrink: 0;
+}
+
+/* Studio concept fragments — not fake charts */
+.lab-concept-fragment {
+  padding: 10px 12px;
+  font-size: 8px;
+  font-family: ui-monospace, monospace;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.6;
+}
+
+.lab-concept-fragment__line {
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(79, 124, 255, 0.35);
+  margin-bottom: 6px;
+}
+
+.lab-concept-node {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.lab-concept-node__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(212, 196, 168, 0.5);
+  flex-shrink: 0;
 }
