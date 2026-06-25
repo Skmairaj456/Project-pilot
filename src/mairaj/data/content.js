@@ -73,7 +73,7 @@ export const FEATURED_PROJECTS = [
   },
   {
     id: 'zarlss',
-    name: 'Zarlss',
+    name: 'Enterprise SaaS rebuild',
     tagline: 'Enterprise SaaS rebuild',
     challenge: 'Legacy monolith blocked real-time collaboration and enterprise security requirements.',
     solution: 'Cloud-native platform with WebSocket sync, multi-tenant isolation, and micro-frontend architecture.',
