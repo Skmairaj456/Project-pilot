@@ -9,7 +9,7 @@ export const PROFILE = {
   ],
   credentials: [
     'Founder of ProjectPilot',
-    '20+ Projects Delivered',
+    '30+ Projects Delivered',
     'Production Systems Built',
     'AI & ML Engineer',
   ],
@@ -98,7 +98,7 @@ export const FEATURED_PROJECTS = [
 ]
 
 export const ACHIEVEMENTS = [
-  { value: 20, suffix: '+', label: 'Projects Delivered' },
+  { value: 30, suffix: '+', label: 'Projects Delivered' },
   { value: 15, suffix: '+', label: 'Production Deployments' },
   { value: 8, suffix: '+', label: 'AI Systems Built' },
   { value: 6, suffix: '+', label: 'Software Products Created' },

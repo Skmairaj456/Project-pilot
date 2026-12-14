@@ -51,7 +51,7 @@ const LINES = [
 ]
 
 const STATS = [
-  { value: 50, suffix: '+', label: 'Projects delivered', note: 'Not mockups. Live and doing real work.' },
+  { value: 30, suffix: '+', label: 'Projects delivered', note: 'Not mockups. Live and doing real work.' },
   { value: 10, suffix: '+', label: 'Industries served', note: 'From factory floors to SaaS dashboards.' },
   { value: 95, suffix: '%', label: 'Client satisfaction', note: 'Across the projects we have delivered.' },
 ]
