@@ -25,8 +25,8 @@ The build step generates `public/og-image.png` for social link previews. Regener
 
 ## Structure
 
-- **Landing (React)** — `index.html` loads the single-page app in `src/`. Sections: Hero, Positioning, Trusted By, What We Do, Why Choose Us, How We Work, Trust Signals, FAQ, CTA, Footer. Booking flow at `/book`. Portfolio at `/portfolio`.
-- **Static pages** — `public/contact.html` and `public/404.html`.
+- **Landing (React)** — `index.html` loads the single-page app in `src/`. Sections: Hero, Positioning, Trusted By, What We Do, Why Choose Us, How We Work, Trust Signals, FAQ, CTA, Footer. Other pages: `/book`, `/contact`, `/work/<project>` (case studies) and `/portfolio` (founder).
+- **Static pages** — none; every page is a React route (see `src/lib/router.js`), and `404.html` is generated at build time.
 
 ## SEO & sharing
 

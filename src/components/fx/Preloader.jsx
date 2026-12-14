@@ -91,8 +91,8 @@ export default function Preloader({ onReveal, onDone }) {
 
       <div className="pl-inner relative fx-wrap h-full flex flex-col justify-between py-8 sm:py-10">
         <div className="flex justify-between">
-          <span className="overflow-hidden"><span className="pl-line block fx-mono text-cream/60">Project Pilot — Flight deck</span></span>
-          <span className="overflow-hidden"><span className="pl-line block fx-mono text-cream/60">v.2026</span></span>
+          <span className="overflow-hidden"><span className="pl-line block fx-mono text-cream/70">Project Pilot — Flight deck</span></span>
+          <span className="overflow-hidden"><span className="pl-line block fx-mono text-cream/70">v.2026</span></span>
         </div>
         <div>
           <div className="flex items-end justify-between gap-6">

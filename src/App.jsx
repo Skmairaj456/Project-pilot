@@ -1,97 +1,119 @@
-import { useState, useEffect, lazy, Suspense } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import { flushSync } from 'react-dom'
+import { gsap } from 'gsap'
 import { useGsapScroll } from './hooks/useGsapScroll'
-import Header from './components/Header'
 import Home from './Home'
-import { scrollTo } from './lib/smooth'
-import BookingForm from './components/BookingForm'
+import Book from './pages/Book'
+import Contact from './pages/Contact'
+import CaseStudy from './pages/CaseStudy'
+import Founder from './pages/Founder'
+import NotFound from './pages/NotFound'
+import RocketMark from './components/fx/RocketMark'
+import { scrollTo, prefersReducedMotion } from './lib/smooth'
+import { getPage, saveScroll, setRestoreY } from './lib/router'
 
-const MairajPortfolio = lazy(() => import('./mairaj/MairajPortfolio'))
-
-function getPageFromPath(path) {
-  if (path === '/book' || path === '/book/') return 'book'
-  if (path === '/portfolio' || path === '/portfolio/') return 'portfolio'
-  return 'home'
-}
-
-function preloadPortfolioAssets() {
-  if (document.querySelector('link[data-preload="founder-v2"]')) return
-  const link = document.createElement('link')
-  link.rel = 'preload'
-  link.as = 'image'
-  link.href = '/founder-v2.webp'
-  link.type = 'image/webp'
-  link.dataset.preload = 'founder-v2'
-  document.head.appendChild(link)
+function Page({ page }) {
+  switch (page.name) {
+    case 'home': return <Home />
+    case 'book': return <Book />
+    case 'contact': return <Contact />
+    case 'work': return <CaseStudy key={page.slug} slug={page.slug} />
+    case 'portfolio': return <Founder />
+    default: return <NotFound />
+  }
 }
 
 export default function App() {
   useGsapScroll()
-  const [currentPage, setCurrentPage] = useState('home')
+  const [page, setPage] = useState(() => {
+    setRestoreY(window.history.state?.y)
+    return getPage(window.location.pathname)
+  })
+  const curtain = useRef(null)
 
   useEffect(() => {
-    const handleRoute = () => {
-      const page = getPageFromPath(window.location.pathname)
-      if (page === 'portfolio') preloadPortfolioAssets()
-      setCurrentPage(page)
+    window.history.scrollRestoration = 'manual'
+    let busy = false
+    let here = window.location.pathname
+
+    // After the first internal move the intro has done its job
+    const skipIntro = () => { try { sessionStorage.setItem('pp-preloaded', '1') } catch { /* private mode */ } }
+
+    const show = (url) => {
+      skipIntro()
       window.scrollTo(0, 0)
+      here = url.pathname
+      flushSync(() => setPage(getPage(url.pathname)))
+      document.getElementById('main')?.focus({ preventScroll: true })
     }
 
-    handleRoute()
-    window.addEventListener('popstate', handleRoute)
-    return () => window.removeEventListener('popstate', handleRoute)
-  }, [])
-
-  const navigate = (path) => {
-    window.history.pushState(null, '', path)
-    setCurrentPage(getPageFromPath(path))
-    window.scrollTo(0, 0)
-  }
-
-  useEffect(() => {
-    const handleLinkClick = (e) => {
-      const link = e.target.closest('a')
-      if (!link || link.origin !== window.location.origin) return
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-      const path = link.pathname
-      if (path === '/book' || path === '/book/') {
-        e.preventDefault()
-        navigate('/book')
-      } else if (path === '/portfolio' || path === '/portfolio/') {
-        e.preventDefault()
-        preloadPortfolioAssets()
-        navigate('/portfolio')
-      } else if (link.hash && (path === '/' || path === '') && window.location.pathname === '/') {
-        const target = link.hash === '#top' ? 0 : document.querySelector(link.hash)
-        if (target !== null) {
-          e.preventDefault()
-          scrollTo(target)
-          window.history.pushState(null, '', link.hash)
-        }
+    const navigate = (url) => {
+      if (busy) return
+      saveScroll()
+      const commit = () => {
+        window.history.pushState(null, '', url.pathname + url.search + url.hash)
+        setRestoreY(null)
+        show(url)
       }
+      if (prefersReducedMotion()) return commit()
+      busy = true
+      const el = curtain.current
+      gsap.timeline({ onComplete: () => { busy = false } })
+        .set(el, { visibility: 'visible', clipPath: 'inset(100% 0% 0% 0%)' })
+        .fromTo(el.firstChild, { y: 90, x: -90, opacity: 0 }, { y: 0, x: 0, opacity: 1, duration: 0.45, ease: 'power3.out' }, 0.05)
+        .to(el, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.45, ease: 'power3.inOut' }, 0)
+        .call(commit)
+        .to(el.firstChild, { y: -140, x: 140, opacity: 0, duration: 0.5, ease: 'power3.in' }, '+=0.12')
+        .to(el, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.55, ease: 'power3.inOut' }, '<0.1')
+        .set(el, { visibility: 'hidden' })
     }
 
-    document.addEventListener('click', handleLinkClick)
-    return () => document.removeEventListener('click', handleLinkClick)
+    const onPop = (e) => {
+      const url = new URL(window.location.href)
+      const y = e.state?.y
+      if (url.pathname === here) {
+        scrollTo(y ?? (url.hash ? url.hash : 0))
+        return
+      }
+      setRestoreY(y)
+      show(url)
+    }
+
+    const onClick = (e) => {
+      const link = e.target.closest?.('a')
+      if (!link || !link.href || link.target === '_blank' || link.hasAttribute('download')) return
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      const url = new URL(link.href)
+      if (url.origin !== window.location.origin) return
+      if (url.pathname === window.location.pathname) {
+        const target = !url.hash || url.hash === '#top' ? 0 : document.getElementById(url.hash.slice(1))
+        if (target === null) return
+        e.preventDefault()
+        saveScroll()
+        if (url.hash && url.hash !== window.location.hash) window.history.pushState(null, '', url.hash)
+        scrollTo(target)
+        return
+      }
+      if (getPage(url.pathname).name === 'notFound') return
+      e.preventDefault()
+      navigate(url)
+    }
+
+    window.addEventListener('popstate', onPop)
+    window.addEventListener('pagehide', saveScroll)
+    document.addEventListener('click', onClick)
+    return () => {
+      window.removeEventListener('popstate', onPop)
+      window.removeEventListener('pagehide', saveScroll)
+      document.removeEventListener('click', onClick)
+    }
   }, [])
 
-  if (currentPage === 'book') {
-    return (
-      <>
-        <Header />
-        <main className="pt-20">
-          <BookingForm />
-        </main>
-      </>
-    )
-  }
-
-  if (currentPage === 'portfolio') {
-    return (
-      <Suspense fallback={<div className="min-h-screen bg-cream" aria-hidden />}>
-        <MairajPortfolio />
-      </Suspense>
-    )
-  }
-
-  return <Home />
+  return (
+    <>
+      <a href="#main" className="pp-skip">Skip to content</a>
+      <Page page={page} />
+      <div ref={curtain} className="pp-curtain" aria-hidden="true"><span><RocketMark size={96} /></span></div>
+    </>
+  )
 }

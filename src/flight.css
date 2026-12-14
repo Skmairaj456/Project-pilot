@@ -29,7 +29,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 .fx-mono {
   font-family: "Geist Mono", ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -38,7 +38,7 @@ html.lenis, html.lenis body { height: auto; }
   align-items: center;
   gap: 0.6rem;
   font-family: "Geist Mono", ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -247,3 +247,43 @@ html.lenis, html.lenis body { height: auto; }
   .fx-flow, .fx-node, .fx-b, .fx-orbit, .fx-float, .fx-scrollline { animation: none !important; }
   .spot-card { transform: none !important; }
 }
+
+/* Forms and the boarding pass */
+.pp-label { display: block; font-family: "Geist", system-ui, sans-serif; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; color: #1a1a1a; }
+.pp-input {
+  display: block; width: 100%; margin-top: 0.6rem; padding: 0.9rem 1.1rem; border-radius: 14px;
+  background: #fff; border: 1.5px solid rgba(26, 26, 26, 0.22); color: #1a1a1a; font-size: 17px; line-height: 1.5;
+  transition: border-color .25s, box-shadow .25s;
+}
+.pp-input::placeholder { color: rgba(45, 45, 45, 0.68); }
+.pp-input:hover { border-color: rgba(26, 26, 26, 0.45); }
+.pp-input:focus { outline: none; border-color: #1a1a1a; box-shadow: 0 0 0 4px rgba(245, 155, 92, 0.35); }
+.pp-choice {
+  position: relative; display: flex; align-items: center; gap: 0.75rem; min-height: 54px; padding: 0.7rem 1rem; border-radius: 14px; cursor: pointer;
+  background: #fff; border: 1.5px solid rgba(26, 26, 26, 0.16); font-size: 16px; line-height: 1.25;
+  transition: border-color .25s, background-color .25s, color .25s;
+}
+.pp-choice input { position: absolute; left: 1rem; bottom: 0.7rem; width: 18px; height: 18px; opacity: 0; pointer-events: none; }
+.pp-choice:hover { border-color: rgba(26, 26, 26, 0.5); }
+.pp-choice:has(:checked) { background: #1a1a1a; border-color: #1a1a1a; color: #faf9f6; }
+.pp-choice:has(:focus-visible) { box-shadow: 0 0 0 4px rgba(245, 155, 92, 0.5); }
+.pp-radio { width: 18px; height: 18px; flex-shrink: 0; border-radius: 99px; border: 1.5px solid currentColor; opacity: .55; transition: border-width .25s, border-color .25s, opacity .25s; }
+.pp-choice:has(:checked) .pp-radio { border-width: 6px; border-color: #f59b5c; opacity: 1; }
+.pp-submit, .pp-back {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem; min-height: 56px; padding: 0 1.75rem; border-radius: 999px;
+  font-family: "Geist", system-ui, sans-serif; font-size: 16px; font-weight: 500; transition: background-color .3s, color .3s, border-color .3s;
+}
+.pp-submit { background: #1a1a1a; color: #faf9f6; }
+.pp-submit:hover { background: #f59b5c; color: #1a1a1a; }
+.pp-submit svg { transition: transform .4s cubic-bezier(.22,1,.36,1); }
+.pp-submit:hover svg { transform: translateX(4px); }
+.pp-back { border: 1.5px solid rgba(26, 26, 26, 0.25); }
+.pp-back:hover { border-color: #1a1a1a; }
+.pp-submit:disabled, .pp-back:disabled { opacity: .55; cursor: wait; }
+.pp-pass { border-radius: 24px; background: #faf9f6; color: #1a1a1a; overflow: hidden; -webkit-mask: radial-gradient(circle 13px at 0 var(--notch, 178px), transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 13px at 100% var(--notch, 178px), transparent 98%, #000) right / 51% 100% no-repeat; mask: radial-gradient(circle 13px at 0 var(--notch, 178px), transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 13px at 100% var(--notch, 178px), transparent 98%, #000) right / 51% 100% no-repeat; }
+.pp-perf { border-top: 2px dashed rgba(26, 26, 26, 0.22); margin: 0 22px; }
+
+/* Page change curtain and skip link */
+.pp-curtain { position: fixed; inset: 0; z-index: 150; background: #1a1a1a; display: grid; place-items: center; visibility: hidden; pointer-events: none; }
+.pp-skip { position: fixed; left: 16px; top: 16px; z-index: 300; padding: .8rem 1.2rem; border-radius: 999px; background: #f59b5c; color: #1a1a1a; font-weight: 600; transform: translateY(-200%); }
+.pp-skip:focus { transform: none; }

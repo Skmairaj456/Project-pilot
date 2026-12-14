@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { startSmooth, stopSmooth, scrollTo } from './lib/smooth'
+import { getRestoreY } from './lib/router'
 import { useOffscreenPause } from './hooks/useOffscreenPause'
 import Preloader, { shouldSkipPreloader } from './components/fx/Preloader'
 import Cursor from './components/fx/Cursor'
@@ -33,6 +34,11 @@ export default function Home() {
   useEffect(() => {
     if (!loaderGone) return
     ScrollTrigger.refresh()
+    const y = getRestoreY()
+    if (y) {
+      scrollTo(y, { immediate: true })
+      return
+    }
     const hash = window.location.hash
     if (hash && hash !== '#top') {
       const id = setTimeout(() => scrollTo(hash, { immediate: true }), 80)
@@ -54,7 +60,7 @@ export default function Home() {
       <ScrollProgress />
       <div className="fx-grain" aria-hidden="true" />
       <Header />
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero ready={ready} />
         <Marquee />
         <Warp />

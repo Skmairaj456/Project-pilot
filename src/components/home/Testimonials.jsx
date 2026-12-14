@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, animate, useMotionValue } from 'framer-motion'
 import { Eyebrow, SplitHeading } from '../fx/Text'
-import FxButton from '../fx/FxButton'
+import FxButton, { Arrow } from '../fx/FxButton'
 
 const QUOTES = [
   { quote: 'Project Pilot built our site and set up lead capture. We went from scattered inquiries to a clear pipeline in weeks.', author: 'Founder', context: 'SaaS startup' },
@@ -13,6 +13,11 @@ export default function Testimonials() {
   const viewport = useRef(null)
   const track = useRef(null)
   const [limit, setLimit] = useState(0)
+  const x = useMotionValue(0)
+  const nudge = (dir) => {
+    const card = track.current.firstElementChild.offsetWidth + 20
+    animate(x, Math.max(-limit, Math.min(0, x.get() - dir * card)), { duration: 0.8, ease: [0.22, 1, 0.36, 1] })
+  }
 
   useEffect(() => {
     const measure = () => {
@@ -34,15 +39,20 @@ export default function Testimonials() {
             <Eyebrow n="06" dark className="mb-6">Testimonials</Eyebrow>
             <SplitHeading id="trust-heading" dark parts={[{ t: "Don't take" }, { t: 'our word for it.', em: true, br: true }]} style={{ fontSize: 'clamp(3rem, 7vw, 6.5rem)' }} />
           </div>
-          <p className="fx-mono text-cream/45 flex items-center gap-3">
-            <span className="inline-block w-8 h-px bg-cream/30" /> Drag to explore
-          </p>
+          <div className="flex gap-2">
+            {[-1, 1].map((dir) => (
+              <button key={dir} type="button" onClick={() => nudge(dir)} aria-label={dir < 0 ? 'Previous quote' : 'Next quote'} className="grid place-items-center w-14 h-14 rounded-full border border-cream/25 transition-colors duration-300 hover:bg-brand-orange hover:border-brand-orange hover:text-charcoal">
+                <span className={dir < 0 ? 'rotate-180' : ''}><Arrow size={18} /></span>
+              </button>
+            ))}
+          </div>
         </div>
 
         <div ref={viewport} className="overflow-visible" data-cursor="Drag">
           <motion.ul
             ref={track}
             className="flex gap-4 sm:gap-5 w-max cursor-grab active:cursor-grabbing touch-pan-y"
+            style={{ x }}
             drag="x"
             dragConstraints={{ left: -limit, right: 0 }}
             dragElastic={0.12}
@@ -65,7 +75,7 @@ export default function Testimonials() {
                   <span className="grid place-items-center w-12 h-12 rounded-full bg-champagne text-charcoal fx-serif text-2xl">{q.author[0]}</span>
                   <span>
                     <span className="block font-display font-medium">{q.author}</span>
-                    <span className="block fx-mono text-cream/45 mt-1">{q.context}</span>
+                    <span className="block fx-mono text-cream/70 mt-1">{q.context}</span>
                   </span>
                 </footer>
               </motion.li>

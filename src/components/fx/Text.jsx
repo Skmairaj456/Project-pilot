@@ -1,10 +1,11 @@
+import { Fragment } from 'react'
 import { motion } from 'framer-motion'
 
 const EASE = [0.22, 1, 0.36, 1]
 
 export function Eyebrow({ n, children, dark = false, className = '' }) {
   return (
-    <p className={`fx-eyebrow ${dark ? 'text-cream/60' : 'text-graphite/70'} ${className}`}>
+    <p className={`fx-eyebrow ${dark ? 'text-cream/70' : 'text-graphite/85'} ${className}`}>
       <span className="fx-eyebrow-dot" aria-hidden="true" />
       {n && <span>({n})</span>}
       <span>{children}</span>
@@ -39,11 +40,14 @@ export function SplitHeading({ parts, as = 'h2', dark = false, className = '', s
         <span key={pi}>
           {p.br && <br />}
           {p.t.split(' ').map((w, wi) => (
-            <span key={wi} className="inline-block overflow-hidden align-top pb-[0.08em] -mb-[0.08em] mr-[0.22em]">
+            <Fragment key={wi}>
+            <span className="inline-block overflow-hidden align-top pb-[0.08em] -mb-[0.08em]">
               <motion.span className={`inline-block ${p.em ? `fx-serif ${dark ? 'text-champagne' : 'text-charcoal'}` : ''}`} variants={WORD}>
                 {w}
               </motion.span>
             </span>
+            {' ' /* a real space, so search engines and screen readers get separate words */}
+            </Fragment>
           ))}
         </span>
       ))}

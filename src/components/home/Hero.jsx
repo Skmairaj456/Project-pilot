@@ -30,9 +30,9 @@ function RotatingWord({ active }) {
   }, [active])
   const word = WORDS[i]
   return (
-    <span className="relative inline-flex overflow-hidden align-bottom leading-[1.12] pr-[0.1em] -my-[0.1em]">
+    <span aria-hidden="true" className="relative inline-flex overflow-hidden align-bottom leading-[1.12] pr-[0.1em] -my-[0.1em]">
       <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span key={word} className="inline-flex fx-serif text-champagne" aria-live="polite">
+        <motion.span key={word} className="inline-flex fx-serif text-champagne">
           {word.split('').map((ch, k) => (
             <motion.span
               key={k}
@@ -144,14 +144,14 @@ export default function Hero({ ready }) {
           </motion.div>
 
           <h1 id="hero-heading" className="fx-display text-cream max-w-[14ch]" style={{ fontSize: 'clamp(3rem, 8.2vw, 8.4rem)', lineHeight: 0.92 }}>
-            <span className="block overflow-hidden pb-[0.06em]"><motion.span className="block" {...rise(0.15)}>We build</motion.span></span>
-            <span className="block overflow-hidden pb-[0.06em]"><motion.span className="block" {...rise(0.25)}><RotatingWord active={ready} /></motion.span></span>
-            <span className="block overflow-hidden pb-[0.06em]"><motion.span className="block" {...rise(0.35)}>your rivals</motion.span></span>
+            <span className="block overflow-hidden pb-[0.06em]"><motion.span className="block" {...rise(0.15)}>We build </motion.span></span>
+            <span className="block overflow-hidden pb-[0.06em]"><motion.span className="block" {...rise(0.25)}><span className="sr-only">websites, business systems and AI </span><RotatingWord active={ready} /></motion.span></span>
+            <span className="block overflow-hidden pb-[0.06em]"><motion.span className="block" {...rise(0.35)}>your rivals </motion.span></span>
             <span className="block overflow-hidden pb-[0.06em]"><motion.span className="block" {...rise(0.45)}>will envy<span className="text-brand-orange">.</span></motion.span></span>
           </h1>
 
           <div className="mt-9 sm:mt-11 flex flex-col md:flex-row md:items-end gap-8 md:gap-16">
-            <motion.p {...fade(0.6)} className="text-cream/65 text-base sm:text-lg leading-relaxed max-w-[46ch] [text-wrap:pretty]">
+            <motion.p {...fade(0.6)} className="text-cream/75 text-base sm:text-lg leading-relaxed max-w-[46ch] [text-wrap:pretty]">
               Sharp websites, custom ERPs, CRMs and AI that clear the busywork off your desk. Designed, built and launched by one team.
             </motion.p>
             <motion.div {...fade(0.7)} className="flex flex-wrap gap-3">
@@ -175,7 +175,7 @@ export default function Hero({ ready }) {
       {/* HUD */}
       <div ref={hud} className="absolute z-10 inset-x-0 bottom-0">
       <motion.div {...fade(0.9)}>
-        <div className="fx-wrap pb-6 sm:pb-8 grid grid-cols-2 md:grid-cols-3 items-end gap-4 fx-mono text-cream/45">
+        <div className="fx-wrap pb-6 sm:pb-8 grid grid-cols-2 md:grid-cols-3 items-end gap-4 fx-mono text-cream/70">
           <a href="#manifesto" className="flex items-center gap-3 hover:text-cream transition-colors">
             <span className="relative block w-px h-10 bg-cream/15 overflow-hidden"><span className="absolute inset-0 bg-cream fx-scrollline" /></span>
             Scroll to take off

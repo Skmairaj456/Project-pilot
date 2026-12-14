@@ -74,7 +74,7 @@ export default function Process() {
               <Eyebrow n="04" className="mb-6">Flight plan</Eyebrow>
               <SplitHeading id="process-heading" parts={[{ t: 'Four stops' }, { t: 'to\u00a0launch.', em: true }]} style={{ fontSize: 'clamp(3rem, 7vw, 6.5rem)' }} />
             </div>
-            <Reveal className="max-w-[34ch] text-graphite/75 text-[16px] leading-relaxed">
+            <Reveal className="max-w-[34ch] text-graphite/85 text-[16px] leading-relaxed">
               No jargon and no mystery. You always know where we are and what comes next.
             </Reveal>
           </div>
@@ -118,12 +118,12 @@ export default function Process() {
                 >
                   <div className="flex items-center justify-between">
                     <span className="fx-serif text-[3.25rem] leading-none text-charcoal">{String(i + 1).padStart(2, '0')}</span>
-                    <span className={`fx-mono rounded-full px-2.5 py-1 transition-colors duration-500 ${on ? 'bg-brand-orange text-charcoal' : 'bg-charcoal/[0.06] text-graphite/60'}`}>
+                    <span className={`fx-mono rounded-full px-2.5 py-1 transition-colors duration-500 ${on ? 'bg-brand-orange text-charcoal' : 'bg-charcoal/[0.06] text-graphite/85'}`}>
                       {on ? (active === i && i < 3 ? 'In flight' : 'Cleared') : 'Queued'}
                     </span>
                   </div>
                   <h3 className="fx-display text-[1.5rem] mt-6 leading-tight">{s.title}</h3>
-                  <p className="mt-3 text-[14.5px] leading-relaxed text-graphite/75 [text-wrap:pretty]">{s.body}</p>
+                  <p className="mt-3 text-[14.5px] leading-relaxed text-graphite/85 [text-wrap:pretty]">{s.body}</p>
                 </li>
               )
             })}

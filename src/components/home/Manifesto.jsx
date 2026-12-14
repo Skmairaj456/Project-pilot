@@ -122,7 +122,7 @@ export default function Manifesto() {
             <Reveal key={s.label} delay={i * 0.1}>
               <div className="group relative h-full rounded-[28px] bg-white border border-charcoal/[0.07] p-7 sm:p-8 overflow-hidden transition-colors duration-500 hover:bg-charcoal">
                 <div className="absolute -right-16 -top-16 w-48 h-48 rounded-full bg-brand-orange/0 blur-3xl transition-colors duration-700 group-hover:bg-brand-orange/30" aria-hidden="true" />
-                <p className="fx-mono text-graphite/60 group-hover:text-cream/50 transition-colors">{s.label}</p>
+                <p className="fx-mono text-graphite/85 group-hover:text-cream/70 transition-colors">{s.label}</p>
                 <p className="fx-display text-charcoal group-hover:text-cream transition-colors mt-14 tabular-nums" style={{ fontSize: 'clamp(4rem, 8vw, 7.5rem)', lineHeight: 0.85 }}>
                   <Counter to={s.value} suffix={s.suffix} />
                 </p>

@@ -132,12 +132,12 @@ const COVERS = {
   'ruby-auto-parts': { Art: Disc, bg: 'radial-gradient(circle at 50% 45%, #51473a, #211f1d 72%)' },
 }
 
-export default function WorkCover({ id }) {
+export default function WorkCover({ id, tag = 'Case study' }) {
   const { Art, bg } = COVERS[id] || COVERS.projectpilot
   return (
     <div className="relative h-full overflow-hidden rounded-[22px]" style={{ background: bg }}>
       <svg className="cover-inner absolute inset-0 w-full h-full" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><Art /></svg>
-      <span className="absolute right-4 top-4 fx-mono text-cream/85 fx-glass rounded-full px-3 py-1.5">Case study</span>
+      {tag && <span className="absolute right-4 top-4 fx-mono text-cream/85 fx-glass rounded-full px-3 py-1.5">{tag}</span>}
     </div>
   )
 }

@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { Eyebrow, SplitHeading } from '../fx/Text'
-
-const EMAIL = 'services@projectpilot.co.in'
+import CopyEmail from '../CopyEmail'
 
 /** Big circular button that drifts toward the pointer anywhere in the section. */
 function OrbitButton() {
@@ -47,17 +46,6 @@ function OrbitButton() {
 }
 
 export default function CTA() {
-  const [copied, setCopied] = useState(false)
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1800)
-    } catch {
-      window.location.href = `mailto:${EMAIL}`
-    }
-  }
-
   return (
     <section id="contact" data-theme="dark" className="relative bg-charcoal text-cream overflow-hidden py-28 sm:py-40" aria-labelledby="cta-heading">
       <div className="absolute -left-[22%] top-[-10%] w-[75vw] h-[75vw] bg-[radial-gradient(circle,rgba(245,155,92,.26),rgba(245,155,92,.1)_35%,transparent_68%)] fx-float pointer-events-none" aria-hidden="true" />
@@ -73,21 +61,11 @@ export default function CTA() {
               parts={[{ t: 'Got an idea?' }, { t: "Let's fly it.", em: true, br: true }]}
               style={{ fontSize: 'clamp(3.25rem, 8vw, 8.5rem)', lineHeight: 0.92 }}
             />
-            <p className="mt-8 text-cream/60 text-[17px] leading-relaxed max-w-[44ch] [text-wrap:pretty]">
+            <p className="mt-8 text-cream/70 text-[17px] leading-relaxed max-w-[44ch] [text-wrap:pretty]">
               Tell us what you want to build, or what keeps breaking. We&apos;ll bring honest ideas, talk timeline and budget, and give you a clear next step.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={copy}
-                data-cursor={copied ? 'Copied' : 'Copy'}
-                className="group fx-glass rounded-full pl-5 pr-2 py-2 flex items-center gap-4 hover:bg-cream/10 transition-colors"
-              >
-                <span className="font-display text-[15px] sm:text-[17px]">{EMAIL}</span>
-                <span className={`grid place-items-center h-9 px-3 rounded-full fx-mono transition-colors duration-300 ${copied ? 'bg-brand-orange text-charcoal' : 'bg-cream/10 text-cream/70'}`} aria-live="polite">
-                  {copied ? 'Copied ✓' : 'Copy'}
-                </span>
-              </button>
+              <CopyEmail dark />
             </div>
           </div>
           <div className="lg:col-span-4 flex lg:justify-end">

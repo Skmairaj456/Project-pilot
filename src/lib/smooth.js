@@ -34,11 +34,12 @@ export function stopSmooth() {
   lenis = null
 }
 
-/** Scroll to an element, selector, or 0 (top). */
+/** Scroll to an element, selector, or pixel position. */
 export function scrollTo(target, opts = {}) {
-  if (target === 0 || target === '#top') {
-    if (lenis) lenis.scrollTo(0, { ...GLIDE, ...opts })
-    else window.scrollTo({ top: 0, behavior: opts.immediate ? 'auto' : 'smooth' })
+  if (typeof target === 'number' || target === '#top') {
+    const y = target === '#top' ? 0 : target
+    if (lenis) lenis.scrollTo(y, { ...GLIDE, ...opts })
+    else window.scrollTo({ top: y, behavior: opts.immediate ? 'auto' : 'smooth' })
     return
   }
   const found = typeof target === 'string' ? document.querySelector(target) : target

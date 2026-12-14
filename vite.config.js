@@ -1,8 +1,20 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { copyFileSync } from 'fs'
+
+// The host serves 404.html with a real 404 status; the app then renders its own not-found page
+function notFoundPage() {
+  let outDir
+  return {
+    name: 'not-found-page',
+    apply: 'build',
+    configResolved(config) { outDir = config.build.outDir },
+    closeBundle() { copyFileSync(`${outDir}/index.html`, `${outDir}/404.html`) },
+  }
+}
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), notFoundPage()],
   server: {
     middlewareMode: false,
   },

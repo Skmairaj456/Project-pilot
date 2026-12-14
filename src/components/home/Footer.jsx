@@ -13,8 +13,8 @@ const NAV = [
 ]
 const MORE = [
   { label: 'Book a call', href: '/book' },
-  { label: 'Contact', href: '/contact.html' },
-  { label: 'Product Lab', href: '/portfolio' },
+  { label: 'Contact', href: '/contact' },
+  { label: 'Meet the founder', href: '/portfolio' },
 ]
 
 export default function Footer() {
@@ -32,19 +32,19 @@ export default function Footer() {
           <p className="mt-4 text-cream/70 text-[15px] leading-relaxed max-w-[28ch]">Websites, ERPs, business systems &amp; AI automation that earn their keep.</p>
         </div>
         <nav aria-label="Footer">
-          <p className="fx-mono text-cream/40">Navigate</p>
+          <p className="fx-mono text-cream/70">Navigate</p>
           <ul className="mt-4 space-y-2">
             {NAV.map((l) => <li key={l.label}><a href={l.href} className="font-display text-[15px] text-cream/80 hover:text-champagne transition-colors">{l.label}</a></li>)}
           </ul>
         </nav>
         <div>
-          <p className="fx-mono text-cream/40">More</p>
+          <p className="fx-mono text-cream/70">More</p>
           <ul className="mt-4 space-y-2">
             {MORE.map((l) => <li key={l.label}><a href={l.href} className="font-display text-[15px] text-cream/80 hover:text-champagne transition-colors">{l.label}</a></li>)}
           </ul>
         </div>
         <div>
-          <p className="fx-mono text-cream/40">Local time</p>
+          <p className="fx-mono text-cream/70">Local time</p>
           <p className="mt-4 font-display text-[15px] text-cream/80 flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse" /> {time} IST · India
           </p>
@@ -75,9 +75,9 @@ export default function Footer() {
       </div>
 
       <div className="fx-wrap border-t border-cream/[0.08] mt-4 py-6 flex items-center justify-between gap-4">
-        <p className="fx-mono text-cream/40">© 2026 Project Pilot</p>
+        <p className="fx-mono text-cream/70">© 2026 Project Pilot</p>
         <Magnetic strength={0.4}>
-          <button type="button" onClick={() => scrollTo(0)} className="fx-mono text-cream/60 hover:text-cream transition-colors flex items-center gap-2 py-2">
+          <button type="button" onClick={() => scrollTo(0)} className="fx-mono text-cream/70 hover:text-cream transition-colors flex items-center gap-2 py-2">
             Back to top <span aria-hidden="true">↑</span>
           </button>
         </Magnetic>

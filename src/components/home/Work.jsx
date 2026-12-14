@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { FEATURED_PROJECTS } from '../../mairaj/data/content'
+import { PROJECTS, projectUrl } from '../../lib/projects'
 import { Eyebrow, SplitHeading } from '../fx/Text'
 import FxButton from '../fx/FxButton'
 import WorkCover from './WorkCovers'
@@ -13,7 +13,7 @@ export default function Work() {
   const track = useRef(null)
   const bar = useRef(null)
   const count = useRef(null)
-  const total = FEATURED_PROJECTS.length
+  const total = PROJECTS.length
 
   useEffect(() => {
     const mm = gsap.matchMedia()
@@ -68,16 +68,16 @@ export default function Work() {
             <div>
               <Eyebrow n="03" dark className="mb-6">Selected work</Eyebrow>
               <SplitHeading id="work-heading" dark parts={[{ t: 'Work that' }, { t: 'ships.', em: true }]} style={{ fontSize: 'clamp(3rem, 6.5vw, 7rem)' }} />
-              <p className="mt-6 text-cream/60 text-[16px] leading-relaxed max-w-[36ch]">
+              <p className="mt-6 text-cream/70 text-[16px] leading-relaxed max-w-[36ch]">
                 AI platforms, ERPs and online stores. Built for real customers on a busy Monday, not for a demo.
               </p>
             </div>
-            <p className="lg:hidden fx-mono text-cream/60 flex items-center gap-3 pb-2" aria-hidden="true">
+            <p className="lg:hidden fx-mono text-cream/70 flex items-center gap-3 pb-2" aria-hidden="true">
               Swipe through {total} projects <span className="h-px flex-1 bg-cream/20" /> <span className="text-brand-orange text-[18px]">→</span>
             </p>
             <div className="mt-10 hidden lg:block">
-              <FxButton href="/portfolio" variant="light">Explore the Product Lab</FxButton>
-              <div className="mt-10 flex items-center gap-4 fx-mono text-cream/50">
+              <FxButton href="/portfolio" variant="light">Meet the founder</FxButton>
+              <div className="mt-10 flex items-center gap-4 fx-mono text-cream/70">
                 <span ref={count}>01</span>
                 <span className="relative h-px w-40 bg-cream/15 overflow-hidden"><span ref={bar} className="absolute inset-0 bg-brand-orange origin-left" style={{ transform: 'scaleX(0)' }} /></span>
                 <span>{String(total).padStart(2, '0')}</span>
@@ -85,10 +85,10 @@ export default function Work() {
             </div>
           </div>
 
-          {FEATURED_PROJECTS.map((p, i) => (
+          {PROJECTS.map((p, i) => (
             <a
               key={p.id}
-              href="/portfolio"
+              href={projectUrl(p)}
               data-cursor="View"
               className="work-card group shrink-0 w-[82vw] sm:w-[60vw] lg:w-[40vw] xl:w-[36vw] h-[68vh] min-h-[480px] max-h-[720px] rounded-[28px] bg-graphite/40 border border-cream/[0.08] p-3 flex flex-col snap-start"
             >
@@ -96,7 +96,7 @@ export default function Work() {
               <div className="px-3 pt-5 pb-3">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="fx-mono text-cream/40">{String(i + 1).padStart(2, '0')} · {p.tagline}</p>
+                    <p className="fx-mono text-cream/70">{String(i + 1).padStart(2, '0')} · {p.tagline}</p>
                     <h3 className="fx-display text-[clamp(1.6rem,2.4vw,2.4rem)] mt-2 leading-none">{p.name}</h3>
                   </div>
                   <span className="shrink-0 grid place-items-center w-11 h-11 rounded-full border border-cream/15 transition-all duration-500 group-hover:bg-brand-orange group-hover:border-brand-orange group-hover:text-charcoal">
@@ -105,7 +105,7 @@ export default function Work() {
                 </div>
                 <ul className="mt-4 flex flex-wrap gap-1.5">
                   {p.stack.slice(0, 4).map((s) => (
-                    <li key={s} className="rounded-full bg-cream/[0.06] px-2.5 py-1 text-[12px] text-cream/65">{s}</li>
+                    <li key={s} className="rounded-full bg-cream/[0.06] px-2.5 py-1 text-[12px] text-cream/75">{s}</li>
                   ))}
                 </ul>
               </div>
@@ -114,7 +114,7 @@ export default function Work() {
           <div className="shrink-0 w-4 lg:w-[6vw]" aria-hidden="true" />
         </div>
         <div className="lg:hidden fx-wrap mt-8">
-          <FxButton href="/portfolio" variant="light">Explore the Product Lab</FxButton>
+          <FxButton href="/portfolio" variant="light">Meet the founder</FxButton>
         </div>
       </div>
     </section>

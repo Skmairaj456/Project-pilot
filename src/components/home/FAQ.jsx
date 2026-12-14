@@ -21,7 +21,7 @@ export default function FAQ() {
         <div className="lg:col-span-4">
           <Eyebrow n="07" className="mb-6">FAQ</Eyebrow>
           <SplitHeading id="faq-heading" parts={[{ t: 'Fair' }, { t: 'questions.', em: true, br: true }]} style={{ fontSize: 'clamp(2.75rem, 5vw, 4.75rem)' }} />
-          <Reveal className="mt-8 text-graphite/75 text-[15px]">
+          <Reveal className="mt-8 text-graphite/85 text-[15px]">
             Still curious?{' '}
             <a href="mailto:services@projectpilot.co.in" className="text-charcoal underline decoration-brand-orange decoration-2 underline-offset-4 hover:decoration-charcoal transition-colors">Ask us directly</a>
           </Reveal>
@@ -39,7 +39,7 @@ export default function FAQ() {
                   className="w-full flex items-center justify-between gap-6 text-left px-6 sm:px-8 py-6"
                 >
                   <span className="flex items-baseline gap-5">
-                    <span className="fx-mono text-graphite/45">0{i + 1}</span>
+                    <span className="fx-mono text-graphite/85">0{i + 1}</span>
                     <span className="fx-display text-[1.15rem] sm:text-[1.35rem] leading-snug tracking-[-0.025em]">{q}</span>
                   </span>
                   <span className={`relative shrink-0 grid place-items-center w-10 h-10 rounded-full transition-colors duration-500 ${isOpen ? 'bg-charcoal text-cream' : 'bg-charcoal/[0.05] text-charcoal'}`} aria-hidden="true">

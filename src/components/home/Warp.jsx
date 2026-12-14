@@ -213,7 +213,7 @@ export default function Warp() {
             <p className="fx-display mt-6" style={{ fontSize: 'clamp(3.25rem, 10vw, 10rem)', lineHeight: 0.9 }}>
               Welcome <span className="fx-serif">aboard.</span>
             </p>
-            <p className="mt-7 text-graphite/75 text-[16px] sm:text-[19px] leading-relaxed max-w-[36ch] mx-auto [text-wrap:balance]">
+            <p className="mt-7 text-graphite/85 text-[16px] sm:text-[19px] leading-relaxed max-w-[36ch] mx-auto [text-wrap:balance]">
               You bring the destination. We build what gets you there.
             </p>
           </div>
@@ -221,11 +221,11 @@ export default function Warp() {
 
         <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" role="img" aria-label="Pilot" />
 
-        <div ref={meta} className="absolute inset-x-0 top-[17%] text-center fx-mono text-cream/60 pointer-events-none opacity-0 motion-reduce:opacity-100">
+        <div ref={meta} className="absolute inset-x-0 top-[17%] text-center fx-mono text-cream/70 pointer-events-none opacity-0 motion-reduce:opacity-100">
           Meet your digital co—
         </div>
         <div ref={side} className="absolute inset-x-0 bottom-7 pointer-events-none opacity-0 motion-reduce:hidden">
-          <div className="fx-wrap flex justify-between fx-mono text-cream/45">
+          <div className="fx-wrap flex justify-between fx-mono text-cream/70">
             <span>ALT 35,000 FT</span>
             <span className="hidden sm:inline">Keep scrolling to step inside</span>
             <span>SPD 0.82 MACH</span>

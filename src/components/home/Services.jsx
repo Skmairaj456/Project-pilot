@@ -29,13 +29,13 @@ function CardText({ n, title, body, tags, dark }) {
   return (
     <div className="relative z-10 p-7 sm:p-8 flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <span className={`fx-mono ${dark ? 'text-cream/45' : 'text-graphite/55'}`}>{n}</span>
+        <span className={`fx-mono ${dark ? 'text-cream/70' : 'text-graphite/85'}`}>{n}</span>
         <span className={`grid place-items-center w-10 h-10 rounded-full transition-all duration-500 group-hover:bg-brand-orange group-hover:text-charcoal ${dark ? 'bg-cream/10 text-cream' : 'bg-charcoal/[0.05] text-charcoal'}`}>
           <span className="-rotate-45 transition-transform duration-500 group-hover:rotate-0"><Arrow /></span>
         </span>
       </div>
       <h3 className="fx-display text-[clamp(1.75rem,2.6vw,2.4rem)] leading-none">{title}</h3>
-      <p className={`text-[15px] leading-relaxed max-w-[42ch] ${dark ? 'text-cream/60' : 'text-graphite/75'}`}>{body}</p>
+      <p className={`text-[15px] leading-relaxed max-w-[42ch] ${dark ? 'text-cream/70' : 'text-graphite/85'}`}>{body}</p>
       <ul className="flex flex-wrap gap-2 pt-1">
         {tags.map((t) => (
           <li key={t} className={`rounded-full px-3 py-1 text-[12px] ${dark ? 'bg-cream/[0.06] text-cream/70' : 'bg-charcoal/[0.04] text-graphite/80'}`}>{t}</li>
@@ -162,7 +162,7 @@ function ErpViz() {
           <span className="w-2 h-2 rounded-full bg-charcoal/15" /><span className="w-2 h-2 rounded-full bg-charcoal/15" /><span className="w-2 h-2 rounded-full bg-charcoal/15" />
         </span>
         <span className="fx-mono !text-[9px] text-graphite/50">ops.yourcompany.com</span>
-        <span className="flex items-center gap-1.5 fx-mono !text-[9px] text-graphite/60"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />Live</span>
+        <span className="flex items-center gap-1.5 fx-mono !text-[9px] text-graphite/85"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />Live</span>
       </div>
       <div className="grid grid-cols-[112px_1fr] min-h-[236px]">
         {/* sidebar with a highlight that walks through the modules */}
@@ -191,7 +191,7 @@ function ErpViz() {
               <div key={r} className="fx-b flex items-center gap-2 px-2.5 h-7 border-b border-charcoal/[0.05] last:border-0" style={b(0.5 + r * 0.12)}>
                 <span className="w-6 h-1.5 rounded-full bg-charcoal/20" />
                 <span className="flex-1 h-1.5 rounded-full bg-charcoal/[0.08]" />
-                <span className={`px-1.5 py-0.5 rounded-full fx-mono !text-[8px] ${r === 1 ? 'bg-brand-orange/20 text-charcoal' : 'bg-charcoal/[0.06] text-graphite/60'}`}>{r === 1 ? 'Pending' : 'Synced'}</span>
+                <span className={`px-1.5 py-0.5 rounded-full fx-mono !text-[8px] ${r === 1 ? 'bg-brand-orange/20 text-charcoal' : 'bg-charcoal/[0.06] text-graphite/85'}`}>{r === 1 ? 'Pending' : 'Synced'}</span>
               </div>
             ))}
           </div>
@@ -211,7 +211,7 @@ function CrmViz() {
       <div className="grid grid-cols-3 gap-2 h-full">
         {cols.map((c, i) => (
           <div key={c} className="rounded-xl bg-platinum/80 border border-charcoal/[0.06] p-2 flex flex-col gap-1.5">
-            <p className="fx-mono !text-[9px] text-graphite/55 flex items-center justify-between">{c}<span className="text-graphite/35">{[3, 2, 1][i]}</span></p>
+            <p className="fx-mono !text-[9px] text-graphite/85 flex items-center justify-between">{c}<span className="text-graphite/35">{[3, 2, 1][i]}</span></p>
             {Array.from({ length: [3, 2, 1][i] }).map((_, k) => (
               <div key={k} className="h-8 rounded-lg bg-white border border-charcoal/[0.06] px-2 flex flex-col justify-center gap-1">
                 <span className="h-1 w-3/4 rounded-full bg-charcoal/15" /><span className="h-1 w-1/2 rounded-full bg-charcoal/[0.08]" />
@@ -241,7 +241,7 @@ export default function Services() {
             <Eyebrow n="02" className="mb-6">Services</Eyebrow>
             <SplitHeading id="services-heading" parts={[{ t: 'Bring the mess.' }, { t: 'We build the fix.', em: true, br: true }]} style={{ fontSize: 'clamp(2.9rem, 7vw, 6.5rem)' }} />
           </div>
-          <Reveal className="max-w-[36ch] text-graphite/75 text-[16px] leading-relaxed">
+          <Reveal className="max-w-[36ch] text-graphite/85 text-[16px] leading-relaxed">
             Six things we're very good at. Pick the one that's costing you time or customers, and let's talk about it.
           </Reveal>
         </div>

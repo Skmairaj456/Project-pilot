@@ -9,7 +9,7 @@ const navLinks = [
   { label: 'Services', href: '/#what-we-do' },
   { label: 'Process', href: '/#process' },
   { label: 'FAQ', href: '/#faq' },
-  { label: 'Contact', href: '/contact.html' },
+  { label: 'Contact', href: '/contact' },
 ]
 
 const EASE = [0.22, 1, 0.36, 1]
@@ -131,7 +131,7 @@ export default function Header() {
                     animate={{ y: 0 }}
                     transition={{ duration: 0.8, ease: EASE, delay: 0.15 + i * 0.05 }}
                   >
-                    <span className="fx-mono text-cream/40 w-6">0{i + 1}</span>
+                    <span className="fx-mono text-cream/70 w-6">0{i + 1}</span>
                     <span className="fx-display text-[clamp(2.75rem,12vw,5rem)]">{label}</span>
                   </motion.a>
                 </span>
@@ -147,7 +147,7 @@ export default function Header() {
                 <span className="fx-btn-label">Book a strategy call</span>
                 <span className="fx-btn-icon">→</span>
               </a>
-              <a href="mailto:services@projectpilot.co.in" className="fx-mono text-cream/60">services@projectpilot.co.in</a>
+              <a href="mailto:services@projectpilot.co.in" className="fx-mono text-cream/70">services@projectpilot.co.in</a>
             </motion.div>
           </motion.div>
         )}

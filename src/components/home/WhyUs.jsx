@@ -16,7 +16,7 @@ export default function WhyUs() {
           <div className="lg:sticky lg:top-32">
             <Eyebrow n="05" className="mb-6">Why us</Eyebrow>
             <SplitHeading id="why-heading" parts={[{ t: 'Four promises.' }, { t: 'Hold us to them.', em: true, br: true }]} style={{ fontSize: 'clamp(2.75rem, 5.5vw, 5.25rem)' }} />
-            <Reveal className="mt-6 text-graphite/75 text-[16px] leading-relaxed max-w-[38ch]">
+            <Reveal className="mt-6 text-graphite/85 text-[16px] leading-relaxed max-w-[38ch]">
               This is what it's like to have us on your side, from the first call to long after the site goes live.
             </Reveal>
             <Reveal delay={0.1} className="mt-8"><FxButton href="/book" variant="dark">Start a project</FxButton></Reveal>
@@ -32,7 +32,7 @@ export default function WhyUs() {
                   <span className="fx-serif text-[2.75rem] sm:text-[3.5rem] leading-none text-charcoal/25 group-hover:text-champagne transition-colors duration-500">{String(i + 1).padStart(2, '0')}</span>
                   <div className="pt-1">
                     <h3 className="fx-display text-[1.4rem] sm:text-[1.75rem] leading-tight text-charcoal group-hover:text-cream transition-colors duration-500">{it.title}</h3>
-                    <p className="mt-3 text-[15px] leading-relaxed text-graphite/75 group-hover:text-cream/65 transition-colors duration-500 max-w-[52ch]">{it.body}</p>
+                    <p className="mt-3 text-[15px] leading-relaxed text-graphite/85 group-hover:text-cream/75 transition-colors duration-500 max-w-[52ch]">{it.body}</p>
                   </div>
                 </div>
               </div>

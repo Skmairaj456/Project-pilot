@@ -47,7 +47,7 @@ const clients = ['AbhiBus', 'Britannia', 'EventHub', 'Delhivery', 'Urban Company
 export default function Marquee() {
   return (
     <section data-theme="dark" className="relative bg-charcoal text-cream py-14 sm:py-20 overflow-hidden border-t border-cream/[0.06]" aria-label="Industries and clients">
-      <div className="fx-wrap mb-8 flex items-center justify-between fx-mono text-cream/45">
+      <div className="fx-wrap mb-8 flex items-center justify-between fx-mono text-cream/70">
         <span>Trusted by teams in</span>
         <span className="hidden sm:inline">Scroll faster — it listens</span>
       </div>
