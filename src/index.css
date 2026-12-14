@@ -13,6 +13,7 @@
   body {
     @apply font-sans text-charcoal bg-platinum antialiased;
     overflow-x: hidden;
+    overflow-x: clip; /* hidden would turn body into a scroll container and break position: sticky */
     min-width: 0;
     overflow-wrap: break-word;
     word-wrap: break-word;
@@ -1482,3 +1483,4 @@ main blockquote {
   background: rgba(212, 196, 168, 0.5);
   flex-shrink: 0;
 }
+

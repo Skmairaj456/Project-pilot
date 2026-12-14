@@ -1,18 +1,8 @@
 import { useState, useEffect, lazy, Suspense } from 'react'
 import { useGsapScroll } from './hooks/useGsapScroll'
-import ScrollProgress from './components/ScrollProgress'
 import Header from './components/Header'
-import Hero from './components/Hero'
-import Positioning from './components/Positioning'
-import TrustedBy from './components/TrustedBy'
-import WhatWeDo from './components/WhatWeDo'
-import WhyChooseUs from './components/WhyChooseUs'
-import HowWeWork from './components/HowWeWork'
-import TrustSignals from './components/TrustSignals'
-import FAQ from './components/FAQ'
-import CTA from './components/CTA'
-import Footer from './components/Footer'
-import BackToTop from './components/BackToTop'
+import Home from './Home'
+import { scrollTo } from './lib/smooth'
 import BookingForm from './components/BookingForm'
 
 const MairajPortfolio = lazy(() => import('./mairaj/MairajPortfolio'))
@@ -60,7 +50,8 @@ export default function App() {
   useEffect(() => {
     const handleLinkClick = (e) => {
       const link = e.target.closest('a')
-      if (!link) return
+      if (!link || link.origin !== window.location.origin) return
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
       const path = link.pathname
       if (path === '/book' || path === '/book/') {
         e.preventDefault()
@@ -69,11 +60,11 @@ export default function App() {
         e.preventDefault()
         preloadPortfolioAssets()
         navigate('/portfolio')
-      } else if (link.hash && (path === '/' || path === '')) {
-        const target = document.querySelector(link.hash)
-        if (target) {
+      } else if (link.hash && (path === '/' || path === '') && window.location.pathname === '/') {
+        const target = link.hash === '#top' ? 0 : document.querySelector(link.hash)
+        if (target !== null) {
           e.preventDefault()
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          scrollTo(target)
           window.history.pushState(null, '', link.hash)
         }
       }
@@ -102,23 +93,5 @@ export default function App() {
     )
   }
 
-  return (
-    <>
-      <ScrollProgress />
-      <Header />
-      <main>
-        <Hero />
-        <Positioning />
-        <TrustedBy />
-        <WhatWeDo />
-        <WhyChooseUs />
-        <HowWeWork />
-        <TrustSignals />
-        <FAQ />
-        <CTA />
-        <Footer />
-      </main>
-      <BackToTop />
-    </>
-  )
+  return <Home />
 }

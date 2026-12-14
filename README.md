@@ -26,7 +26,7 @@ The build step generates `public/og-image.png` for social link previews. Regener
 ## Structure
 
 - **Landing (React)** — `index.html` loads the single-page app in `src/`. Sections: Hero, Positioning, Trusted By, What We Do, Why Choose Us, How We Work, Trust Signals, FAQ, CTA, Footer. Booking flow at `/book`. Portfolio at `/portfolio`.
-- **Static pages** — `public/contact.html`, `public/services.html`, `public/projects.html`, and `public/404.html`.
+- **Static pages** — `public/contact.html` and `public/404.html`.
 
 ## SEO & sharing
 

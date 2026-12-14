@@ -1,4 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#f5f4f1"/>
-  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">PP</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="4" y1="0" x2="60" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3b8beb"/>
+      <stop offset=".5" stop-color="#a3927f"/>
+      <stop offset="1" stop-color="#f2a12e"/>
+    </linearGradient>
+    <mask id="m">
+      <g transform="rotate(45 32 32)">
+        <path d="M32 3 C45 11 47.5 29 42.5 45 L21.5 45 C16.5 29 19 11 32 3 Z" fill="#fff"/>
+        <path d="M23.5 31 L11 44.5 C9.2 46.8 10.6 50.4 13.8 49.8 L23 46.5 Z" fill="#fff"/>
+        <path d="M40.5 31 L53 44.5 C54.8 46.8 53.4 50.4 50.2 49.8 L41 46.5 Z" fill="#fff"/>
+        <circle cx="32" cy="20" r="5.2" fill="#000"/>
+      </g>
+    </mask>
+  </defs>
+  <rect width="64" height="64" fill="url(#g)" mask="url(#m)"/>
 </svg>

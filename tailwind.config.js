@@ -48,6 +48,8 @@ export default {
         serif: ['"Instrument Serif"', 'Georgia', 'serif'],
         sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
         heading: ['"Syne"', 'system-ui', 'sans-serif'],
+        display: ['"Geist"', 'system-ui', 'sans-serif'],
+        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       fontSize: {
         'display': ['clamp(3.25rem, 8.5vw, 6.5rem)', { lineHeight: '0.96', letterSpacing: '-0.035em' }],
@@ -62,6 +64,7 @@ export default {
         'prose': '60ch',
         'tight': '44rem',
         'content': '1100px',
+        'wide': '1440px',
       },
       boxShadow: {
         'soft': '0 2px 8px rgba(26, 26, 26, 0.06)',

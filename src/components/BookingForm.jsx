@@ -23,16 +23,17 @@ export default function BookingForm() {
     }))
   }
 
-  const handleNext = () => {
-    if (step < 3) setStep(step + 1)
-  }
-
   const handleBack = () => {
     if (step > 1) setStep(step - 1)
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    // Every step submits, so the browser validates its required fields before moving on
+    if (step < 3) {
+      setStep(step + 1)
+      return
+    }
     setLoading(true)
     setError('')
 
@@ -325,23 +326,13 @@ export default function BookingForm() {
               </button>
             )}
 
-            {step < 3 ? (
-              <button
-                type="button"
-                onClick={handleNext}
-                className="flex-1 py-3 bg-charcoal text-cream font-heading font-semibold rounded-lg hover:bg-graphite transition-colors"
-              >
-                Next →
-              </button>
-            ) : (
-              <button
-                type="submit"
-                disabled={loading}
-                className="flex-1 py-3 bg-charcoal text-cream font-heading font-semibold rounded-lg hover:bg-graphite transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {loading ? 'Sending...' : 'Let\'s Talk →'}
-              </button>
-            )}
+            <button
+              type="submit"
+              disabled={loading}
+              className="flex-1 py-3 bg-charcoal text-cream font-heading font-semibold rounded-lg hover:bg-graphite transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {step < 3 ? 'Next →' : loading ? 'Sending...' : 'Let\'s Talk →'}
+            </button>
           </motion.div>
 
           <p className="text-center text-graphite/60 text-sm">
