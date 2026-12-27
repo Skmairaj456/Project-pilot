@@ -3,6 +3,7 @@ import { animate, useInView, useReducedMotion } from 'framer-motion'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Eyebrow, Reveal } from '../fx/Text'
+import { createFollower } from '../../lib/follow'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -78,16 +79,26 @@ export default function Manifesto() {
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const followers = []
     const ctx = gsap.context(() => {
       gsap.utils.toArray('.mv-line').forEach((line) => {
-        const scrollTrigger = { trigger: line, start: 'top 92%', end: 'top 52%', scrub: true }
-        gsap.timeline({ scrollTrigger, defaults: { ease: 'none' } })
+        const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } })
           .fromTo(line, { opacity: 0.1 }, { opacity: 1 }, 0)
           .fromTo(line.querySelector('.mv-pill'), { scaleX: 0.35, rotation: -10 }, { scaleX: 1, rotation: 0, ease: 'power2.out' }, 0)
           .fromTo(line.querySelector('.mv-then'), { x: '0.7em' }, { x: 0, ease: 'power2.out' }, 0)
+        const follower = createFollower((v) => tl.progress(v))
+        followers.push(follower)
+        ScrollTrigger.create({
+          trigger: line, start: 'top 92%', end: 'top 52%',
+          onUpdate: (st) => follower.set(st.progress),
+          onRefresh: (st) => follower.snap(st.progress),
+        })
       })
     }, textRef)
-    return () => ctx.revert()
+    return () => {
+      followers.forEach((f) => f.stop())
+      ctx.revert()
+    }
   }, [])
 
   return (

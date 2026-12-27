@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import RocketMark from '../fx/RocketMark'
 import { prefersReducedMotion } from '../../lib/smooth'
+import { createFollower } from '../../lib/follow'
 
 const WORD = 'PILOT'
 const DOOR = WORD.indexOf('I')
@@ -21,7 +22,7 @@ const ZOOM_TO = 0.84
  * Scroll-driven fly-through: the "I" in PILOT is a doorway. The camera flies into it and
  * the scene on the other side (real DOM, underneath the canvas) opens up.
  *
- * Every frame is a pure function of scroll position, so it plays identically in reverse.
+ * Every frame is a pure function of the (smoothed) scroll position, so it plays identically in reverse.
  * It is drawn on a canvas because scaling live text re-rasterises it at every zoom step.
  */
 export default function Warp() {
@@ -101,7 +102,11 @@ export default function Warp() {
 
       // the header reads this to pick light or dark text
       const theme = t > 0.9 ? 'light' : 'dark'
-      if (sec.dataset.theme !== theme) sec.dataset.theme = theme
+      if (sec.dataset.theme !== theme) {
+        sec.dataset.theme = theme
+        // the zoom can settle after scrolling has stopped, so tell the header to look again
+        window.dispatchEvent(new Event('themechange'))
+      }
       // shows only if a phone's viewport ever outgrows the sticky scene
       sec.style.backgroundColor = open ? LIGHT : DARK
       canvas.style.visibility = open ? 'hidden' : 'visible'
@@ -181,21 +186,25 @@ export default function Warp() {
     ro.observe(canvas)
     document.fonts?.load('700 100px Geist', WORD).then(() => alive && measure()).catch(() => {})
 
+    const entering = createFollower((v) => { enter = v; draw() })
+    const zooming = createFollower((v) => { progress = v; draw() })
     const triggers = reduce ? [] : [
       ScrollTrigger.create({
         trigger: sec, start: 'top bottom', end: 'top top',
-        onUpdate: (st) => { enter = st.progress; draw() },
-        onRefresh: (st) => { enter = st.progress; draw() },
+        onUpdate: (st) => entering.set(st.progress),
+        onRefresh: (st) => entering.snap(st.progress),
       }),
       ScrollTrigger.create({
         trigger: sec, start: 'top top', end: 'bottom bottom',
-        onUpdate: (st) => { progress = st.progress; draw() },
-        onRefresh: (st) => { progress = st.progress; draw() },
+        onUpdate: (st) => zooming.set(st.progress),
+        onRefresh: (st) => zooming.snap(st.progress),
       }),
     ]
     return () => {
       alive = false
       ro.disconnect()
+      entering.stop()
+      zooming.stop()
       triggers.forEach((t) => t.kill())
     }
   }, [])

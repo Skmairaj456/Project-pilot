@@ -37,10 +37,12 @@ export default function Header() {
     check()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
+    window.addEventListener('themechange', onScroll)
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
+      window.removeEventListener('themechange', onScroll)
     }
   }, [])
 

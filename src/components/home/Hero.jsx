@@ -4,6 +4,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import HeroField from '../fx/HeroField'
 import FxButton from '../fx/FxButton'
+import { createFollower } from '../../lib/follow'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -51,6 +52,7 @@ function RotatingWord({ active }) {
 }
 
 export default function Hero({ ready }) {
+  const track = useRef(null)
   const ref = useRef(null)
   const content = useRef(null)
   const hud = useRef(null)
@@ -76,25 +78,27 @@ export default function Hero({ ready }) {
     return () => { clearInterval(id); window.removeEventListener('pointermove', onMove) }
   }, [])
 
-  // Pinned scroll sequence: copy clears → particles become a paper plane → caption
+  // Scroll sequence while the section is stuck: copy clears → particles become a paper plane → caption
   useEffect(() => {
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: ref.current,
-          start: 'top top',
-          end: '+=120%',
-          pin: true,
-          scrub: true,
-          onUpdate: (st) => morph.set(Math.min(1, Math.max(0, (st.progress - 0.12) / 0.6))),
-        },
-      })
+      const tl = gsap.timeline({ paused: true })
       tl.to(content.current, { yPercent: -18, opacity: 0, ease: 'power2.in', duration: 0.38 }, 0)
         .to(hud.current, { opacity: 0, duration: 0.15 }, 0)
         .fromTo(caption.current, { opacity: 0, y: 60 }, { opacity: 1, y: 0, ease: 'power3.out', duration: 0.25 }, 0.6)
         .to({}, { duration: 0.15 })
-      return () => tl.scrollTrigger?.kill()
+      const follower = createFollower((v) => {
+        tl.progress(v)
+        morph.set(Math.min(1, Math.max(0, (v - 0.12) / 0.6)))
+      })
+      const trigger = ScrollTrigger.create({
+        trigger: track.current,
+        start: 'top top',
+        end: () => `+=${track.current.offsetHeight - ref.current.offsetHeight}`,
+        onUpdate: (st) => follower.set(st.progress),
+        onRefresh: (st) => follower.snap(st.progress),
+      })
+      return () => { follower.stop(); trigger.kill() }
     })
     return () => mm.revert()
   }, [morph])
@@ -111,14 +115,15 @@ export default function Hero({ ready }) {
   })
 
   // Phones hide their browser bar on scroll, so the section fills the tallest viewport (lvh) while
-  // the copy is laid out in the shortest (svh). The wrapper keeps the pin spacer dark underneath.
+  // the copy is laid out in the shortest (svh). It sticks inside a taller track: the browser holds
+  // sticky elements still by itself, while a JavaScript pin lags behind a finger and jerks.
   return (
-    <div className="bg-charcoal">
+    <div ref={track} className="relative bg-charcoal h-[calc(max(100lvh,640px)+120lvh)] motion-reduce:h-auto">
     <section
       ref={ref}
       id="top"
       data-theme="dark"
-      className="relative h-[100lvh] min-h-[640px] bg-charcoal text-cream overflow-hidden"
+      className="sticky motion-reduce:relative top-0 h-[100lvh] min-h-[640px] bg-charcoal text-cream overflow-hidden"
       aria-labelledby="hero-heading"
     >
       {/* soft dot terrain underneath, 3D particles on top */}
