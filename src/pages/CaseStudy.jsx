@@ -2,7 +2,6 @@ import PageShell from '../components/PageShell'
 import WorkCover from '../components/home/WorkCovers'
 import { Eyebrow, SplitHeading, Reveal } from '../components/fx/Text'
 import FxButton, { Arrow } from '../components/fx/FxButton'
-import { usePageMeta } from '../hooks/usePageMeta'
 import { PROJECTS, projectUrl } from '../lib/projects'
 import NotFound from './NotFound'
 
@@ -13,11 +12,6 @@ function parseResult(text) {
 }
 
 function Study({ project, index }) {
-  usePageMeta({
-    title: `${project.name}: case study — Project Pilot`,
-    description: project.solution,
-    path: projectUrl(project),
-  })
   const next = PROJECTS[(index + 1) % PROJECTS.length]
   const results = project.outcome.split('·').map(parseResult)
   const flow = project.architecture.split('→').map((s) => s.trim())

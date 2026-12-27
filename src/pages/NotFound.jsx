@@ -1,10 +1,8 @@
 import PageShell from '../components/PageShell'
 import RocketMark from '../components/fx/RocketMark'
 import FxButton from '../components/fx/FxButton'
-import { usePageMeta } from '../hooks/usePageMeta'
 
 export default function NotFound() {
-  usePageMeta({ title: 'Page not found — Project Pilot', noindex: true })
   return (
     <PageShell>
       <section data-theme="dark" className="relative min-h-[100svh] bg-charcoal text-cream grid place-items-center text-center overflow-hidden py-36">

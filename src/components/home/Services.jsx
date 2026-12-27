@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { Eyebrow, SplitHeading, Reveal } from '../fx/Text'
 import { Arrow } from '../fx/FxButton'
 
-function SpotlightCard({ className = '', dark = false, children, href = '/book', cursor = 'Discuss' }) {
+function SpotlightCard({ className = '', dark = false, children, href, cursor = 'Explore' }) {
   const ref = useRef(null)
   const onMove = (e) => {
     const el = ref.current
@@ -47,7 +47,7 @@ function CardText({ n, title, body, tags, dark }) {
 
 /* ---------- live mini visuals ---------- */
 
-function AutomationViz() {
+export function AutomationViz() {
   const paths = [
     'M120 110 C 200 110, 210 110, 290 110',
     'M350 110 C 420 110, 420 40, 500 40',
@@ -88,7 +88,7 @@ function AutomationViz() {
   )
 }
 
-function WebsiteViz() {
+export function WebsiteViz() {
   const b = (d) => ({ animationDelay: `${d}s` })
   return (
     <div className="mx-7 sm:mx-8 rounded-2xl border border-charcoal/10 bg-platinum overflow-hidden shadow-[0_20px_40px_-25px_rgba(26,26,26,.35)]">
@@ -152,7 +152,7 @@ function ConversionViz() {
   )
 }
 
-function ErpViz() {
+export function ErpViz() {
   const modules = ['Dashboard', 'Inventory', 'Orders', 'Finance', 'HR', 'Reports']
   const b = (d) => ({ animationDelay: `${d}s` })
   return (
@@ -204,7 +204,7 @@ function ErpViz() {
   )
 }
 
-function CrmViz() {
+export function CrmViz() {
   const cols = ['Lead', 'Qualified', 'Won']
   return (
     <div className="relative mx-7 sm:mx-8 h-[190px]">
@@ -248,12 +248,12 @@ export default function Services() {
 
         <div className="grid lg:grid-cols-3 gap-4">
           <Reveal className="lg:col-span-2">
-            <SpotlightCard className="h-full min-h-[460px]">
+            <SpotlightCard href="/services/erp-development" className="h-full min-h-[460px]">
               <div className="grid md:grid-cols-[1fr_1.25fr] h-full">
                 <CardText
                   n="01 — Systems"
                   title="ERP & Business Systems"
-                  body="Stock, orders, money and people in one place. No more asking three people and two spreadsheets for one number."
+                  body="Custom ERP software that keeps stock, orders, money and people in one place. No more asking three people and two spreadsheets for one number."
                   tags={['Inventory', 'Orders & billing', 'Finance', 'HR & payroll', 'Dashboards']}
                 />
                 <div className="flex items-end px-4 sm:px-8 md:pl-0 pb-8 pt-2 md:pt-8"><div className="w-full"><ErpViz /></div></div>
@@ -261,31 +261,31 @@ export default function Services() {
             </SpotlightCard>
           </Reveal>
           <Reveal delay={0.1}>
-            <SpotlightCard className="h-full min-h-[460px]">
+            <SpotlightCard href="/services/website-development" className="h-full min-h-[460px]">
               <CardText n="02 — Web" title="Business Websites" body="Fast, beautiful and built to turn a curious visitor into an enquiry." tags={['Marketing sites', 'Landing pages', 'SEO']} />
               <div className="mt-auto pb-8"><WebsiteViz /></div>
             </SpotlightCard>
           </Reveal>
           <Reveal>
-            <SpotlightCard className="h-full min-h-[460px]">
+            <SpotlightCard href="/services/crm-development" className="h-full min-h-[460px]">
               <CardText n="03 — Software" title="CRM & Internal Tools" body="Every lead, client and task gets a home, so nothing slips because someone forgot to update the sheet." tags={['CRM', 'Client portals', 'Custom SaaS']} />
               <div className="mt-auto pb-8"><CrmViz /></div>
             </SpotlightCard>
           </Reveal>
           <Reveal delay={0.1} className="lg:col-span-2">
-            <SpotlightCard dark className="h-full min-h-[460px]">
+            <SpotlightCard href="/services/ai-automation" dark className="h-full min-h-[460px]">
               <CardText dark n="04 — Automation & AI" title="Automation & AI" body="It answers the chat at 2am, sorts the leads and sends the follow-ups. Your team wakes up to the good part." tags={['AI agents', 'Chat support', 'Lead routing', 'Workflow automation']} />
               <div className="mt-auto px-4 sm:px-8 pb-6 h-[220px]"><AutomationViz /></div>
             </SpotlightCard>
           </Reveal>
           <Reveal>
-            <SpotlightCard className="h-full min-h-[460px]">
+            <SpotlightCard href="/services/website-development" className="h-full min-h-[460px]">
               <CardText n="05 — Design" title="UI/UX & Design" body="If people need a manual, we got it wrong. We design screens that make the next step obvious." tags={['User flows', 'Prototypes', 'Design systems']} />
               <div className="mt-auto pb-8"><UxViz /></div>
             </SpotlightCard>
           </Reveal>
           <Reveal delay={0.1} className="lg:col-span-2">
-            <SpotlightCard className="h-full min-h-[460px]">
+            <SpotlightCard href="/services/website-development" className="h-full min-h-[460px]">
               <div className="grid md:grid-cols-2 h-full">
                 <CardText n="06 — Growth" title="Conversion Optimization" body="Already getting traffic? We find where people give up, fix it, and keep testing until more of them say yes." tags={['Audits', 'Funnels', 'A/B testing', 'Analytics']} />
                 <div className="flex items-end pb-8 pt-4 md:pt-24"><div className="w-full"><ConversionViz /></div></div>

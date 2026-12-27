@@ -7,10 +7,12 @@ import Book from './pages/Book'
 import Contact from './pages/Contact'
 import CaseStudy from './pages/CaseStudy'
 import Founder from './pages/Founder'
+import Service from './pages/Service'
 import NotFound from './pages/NotFound'
 import RocketMark from './components/fx/RocketMark'
 import { scrollTo, prefersReducedMotion } from './lib/smooth'
 import { getPage, saveScroll, setRestoreY } from './lib/router'
+import { applySeo } from './lib/seo'
 
 function Page({ page }) {
   switch (page.name) {
@@ -18,18 +20,23 @@ function Page({ page }) {
     case 'book': return <Book />
     case 'contact': return <Contact />
     case 'work': return <CaseStudy key={page.slug} slug={page.slug} />
+    case 'service': return <Service key={page.slug} slug={page.slug} />
     case 'portfolio': return <Founder />
     default: return <NotFound />
   }
 }
 
-export default function App() {
+/** `path` is only passed when the page is rendered to HTML at build time. */
+export default function App({ path }) {
   useGsapScroll()
   const [page, setPage] = useState(() => {
+    if (path) return getPage(path)
     setRestoreY(window.history.state?.y)
     return getPage(window.location.pathname)
   })
   const curtain = useRef(null)
+
+  useEffect(() => applySeo(window.location.pathname), [page])
 
   useEffect(() => {
     window.history.scrollRestoration = 'manual'

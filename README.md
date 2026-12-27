@@ -26,11 +26,12 @@ The build step generates `public/og-image.png` for social link previews. Regener
 ## Structure
 
 - **Landing (React)** — `index.html` loads the single-page app in `src/`. Sections: Hero, Positioning, Trusted By, What We Do, Why Choose Us, How We Work, Trust Signals, FAQ, CTA, Footer. Other pages: `/book`, `/contact`, `/work/<project>` (case studies) and `/portfolio` (founder).
-- **Static pages** — none; every page is a React route (see `src/lib/router.js`), and `404.html` is generated at build time.
+- **Static pages** — none; every page is a React route (see `src/lib/router.js`), and `scripts/prerender.mjs` writes each one to its own HTML file (plus `404.html`, `sitemap.xml` and `robots.txt`) after the build.
+- **Service pages** — `/services/<slug>`, written in `src/data/services.js`.
 
 ## SEO & sharing
 
-Open Graph and Twitter Card meta tags are set on the homepage and static pages. Share image: `public/og-image.png` (1200×630).
+Titles, descriptions and structured data for every page live in `src/lib/seo.js`. Share image: `public/og-image.png` (1200×630).
 
 ## Stack
 

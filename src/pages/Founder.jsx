@@ -1,7 +1,6 @@
 import PageShell from '../components/PageShell'
 import { Eyebrow, SplitHeading, Reveal } from '../components/fx/Text'
 import FxButton, { Arrow } from '../components/fx/FxButton'
-import { usePageMeta } from '../hooks/usePageMeta'
 import { PROJECTS, projectUrl } from '../lib/projects'
 import { PROFILE, ACHIEVEMENTS } from '../data/content'
 
@@ -14,11 +13,6 @@ const SKILLS = [
 ]
 
 export default function Founder() {
-  usePageMeta({
-    title: 'Mairaj Shaik — AI Engineer & Founder of Project Pilot',
-    description: 'Mairaj Shaik builds AI platforms, automation, ERPs and SaaS products, and founded Project Pilot.',
-    path: '/portfolio',
-  })
   const stats = ACHIEVEMENTS.slice(0, 3)
 
   return (

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { scrollTo } from '../../lib/smooth'
 import Magnetic from '../fx/Magnetic'
 import RocketMark from '../fx/RocketMark'
+import { SERVICES, serviceUrl } from '../../data/services'
 
 const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' })
 
@@ -26,11 +27,17 @@ export default function Footer() {
 
   return (
     <footer data-theme="dark" className="relative bg-charcoal text-cream border-t border-cream/[0.07] overflow-hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
-      <div className="fx-wrap pt-20 grid grid-cols-2 md:grid-cols-4 gap-10">
-        <div className="col-span-2 md:col-span-1">
+      <div className="fx-wrap pt-20 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10">
+        <div className="col-span-2 md:col-span-3 lg:col-span-1">
           <RocketMark size={44} title="Project Pilot" />
-          <p className="mt-4 text-cream/70 text-[15px] leading-relaxed max-w-[28ch]">Websites, ERPs, business systems &amp; AI automation that earn their keep.</p>
+          <p className="mt-4 text-cream/70 text-[15px] leading-relaxed max-w-[28ch]">Websites, ERPs, business systems &amp; AI automation that earn their keep. Based in India, working worldwide.</p>
         </div>
+        <nav aria-label="Services" className="col-span-2 md:col-span-1">
+          <p className="fx-mono text-cream/70">Services</p>
+          <ul className="mt-4 space-y-2">
+            {SERVICES.map((s) => <li key={s.slug}><a href={serviceUrl(s)} className="font-display text-[15px] text-cream/80 hover:text-champagne transition-colors">{s.nav}</a></li>)}
+          </ul>
+        </nav>
         <nav aria-label="Footer">
           <p className="fx-mono text-cream/70">Navigate</p>
           <ul className="mt-4 space-y-2">
@@ -43,7 +50,7 @@ export default function Footer() {
             {MORE.map((l) => <li key={l.label}><a href={l.href} className="font-display text-[15px] text-cream/80 hover:text-champagne transition-colors">{l.label}</a></li>)}
           </ul>
         </div>
-        <div className="col-span-2 md:col-span-1">
+        <div className="col-span-2 md:col-span-3 lg:col-span-1">
           <p className="fx-mono text-cream/70">Local time</p>
           <p className="mt-4 font-display text-[15px] text-cream/80 flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse" /> {time} IST · India

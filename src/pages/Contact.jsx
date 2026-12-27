@@ -3,15 +3,9 @@ import PageShell from '../components/PageShell'
 import CopyEmail from '../components/CopyEmail'
 import { Eyebrow, SplitHeading } from '../components/fx/Text'
 import FxButton, { Arrow } from '../components/fx/FxButton'
-import { usePageMeta } from '../hooks/usePageMeta'
 import { sendEnquiry, EMAIL } from '../lib/enquiry'
 
 export default function Contact() {
-  usePageMeta({
-    title: 'Contact — Project Pilot',
-    description: 'Send Project Pilot a message about your website, ERP, CRM or automation project, or book a strategy call.',
-    path: '/contact',
-  })
   const [status, setStatus] = useState('idle') // idle | sending | error | done
 
   const onSubmit = async (e) => {

@@ -155,7 +155,7 @@ export default function Hero({ ready }) {
 
           <div className="mt-9 sm:mt-11 flex flex-col md:flex-row md:items-end gap-8 md:gap-16">
             <motion.p {...fade(0.6)} className="text-cream/75 text-base sm:text-lg leading-relaxed max-w-[46ch] [text-wrap:pretty]">
-              Sharp websites, custom ERPs, CRMs and AI that clear the busywork off your desk. Designed, built and launched by one team.
+              Sharp websites, custom ERP software, CRMs and AI automation that clear the busywork off your desk. Designed, built and launched by one team.
             </motion.p>
             <motion.div {...fade(0.7)} className="flex flex-wrap gap-3">
               <FxButton href="/book" variant="light">Plan my project</FxButton>

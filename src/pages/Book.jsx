@@ -4,7 +4,6 @@ import PageShell from '../components/PageShell'
 import BoardingPass from '../components/BoardingPass'
 import { Eyebrow, SplitHeading } from '../components/fx/Text'
 import { Arrow } from '../components/fx/FxButton'
-import { usePageMeta } from '../hooks/usePageMeta'
 import { sendEnquiry, CALENDAR_URL, EMAIL } from '../lib/enquiry'
 
 const GOALS = [
@@ -44,11 +43,6 @@ function Choices({ legend, name, options, value, onChange }) {
 }
 
 export default function Book() {
-  usePageMeta({
-    title: 'Book a strategy call — Project Pilot',
-    description: 'Tell us what you want to build in three quick steps, then pick a time for a 30-minute strategy call with Project Pilot.',
-    path: '/book',
-  })
   const [data, setData] = useState(EMPTY)
   const [step, setStep] = useState(1)
   const [status, setStatus] = useState('idle') // idle | sending | error | done
