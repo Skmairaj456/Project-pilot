@@ -110,12 +110,15 @@ export default function Hero({ ready }) {
     transition: { duration: 1, ease: EASE, delay: d },
   })
 
+  // Phones hide their browser bar on scroll, so the section fills the tallest viewport (lvh) while
+  // the copy is laid out in the shortest (svh). The wrapper keeps the pin spacer dark underneath.
   return (
+    <div className="bg-charcoal">
     <section
       ref={ref}
       id="top"
       data-theme="dark"
-      className="relative h-[100svh] min-h-[640px] bg-charcoal text-cream overflow-hidden"
+      className="relative h-[100lvh] min-h-[640px] bg-charcoal text-cream overflow-hidden"
       aria-labelledby="hero-heading"
     >
       {/* soft dot terrain underneath, 3D particles on top */}
@@ -131,7 +134,7 @@ export default function Hero({ ready }) {
       <div className="absolute right-[5%] top-[15%] w-[45vw] h-[45vw] rounded-full pointer-events-none fx-float opacity-30 bg-[radial-gradient(circle,rgba(245,155,92,.3),rgba(245,155,92,.1)_35%,transparent_70%)]" />
       <div className="absolute inset-x-0 bottom-0 h-40 pointer-events-none bg-gradient-to-t from-charcoal to-transparent" />
 
-      <div ref={content} className="relative z-10 h-full fx-wrap flex flex-col justify-center pt-20 pointer-events-none">
+      <div ref={content} className="relative z-10 h-[100svh] min-h-[640px] fx-wrap flex flex-col justify-center pt-20 pointer-events-none">
         <div className="pointer-events-auto">
           <motion.div {...fade(0.1)} className="mb-7 sm:mb-9">
             <span className="fx-glass inline-flex items-center gap-2.5 rounded-full pl-2 pr-4 py-1.5 text-[13px] text-cream/80">
@@ -162,6 +165,7 @@ export default function Hero({ ready }) {
         </div>
       </div>
 
+      <div className="absolute z-10 inset-x-0 top-0 h-[100svh] min-h-[640px] pointer-events-none">
       {/* appears once the particles have become a paper plane */}
       <div ref={caption} className="absolute z-10 inset-x-0 bottom-[12%] md:bottom-[16%] opacity-0 pointer-events-none">
         <div className="fx-wrap">
@@ -173,7 +177,7 @@ export default function Hero({ ready }) {
       </div>
 
       {/* HUD */}
-      <div ref={hud} className="absolute z-10 inset-x-0 bottom-0">
+      <div ref={hud} className="hidden md:block absolute z-10 inset-x-0 bottom-0 pointer-events-auto">
       <motion.div {...fade(0.9)}>
         <div className="fx-wrap pb-6 sm:pb-8 grid grid-cols-2 md:grid-cols-3 items-end gap-4 fx-mono text-cream/70">
           <a href="#manifesto" className="flex items-center gap-3 hover:text-cream transition-colors">
@@ -188,6 +192,8 @@ export default function Hero({ ready }) {
         </div>
       </motion.div>
       </div>
+      </div>
     </section>
+    </div>
   )
 }

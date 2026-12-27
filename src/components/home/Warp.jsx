@@ -102,6 +102,8 @@ export default function Warp() {
       // the header reads this to pick light or dark text
       const theme = t > 0.9 ? 'light' : 'dark'
       if (sec.dataset.theme !== theme) sec.dataset.theme = theme
+      // shows only if a phone's viewport ever outgrows the sticky scene
+      sec.style.backgroundColor = open ? LIGHT : DARK
       canvas.style.visibility = open ? 'hidden' : 'visible'
       if (open) return
 
@@ -202,10 +204,10 @@ export default function Warp() {
     <section
       ref={section}
       data-theme="dark"
-      className="relative h-[290svh] motion-reduce:h-[100svh] bg-platinum"
+      className="relative h-[290lvh] motion-reduce:h-[100lvh] bg-charcoal"
       aria-label="Your digital co-pilot"
     >
-      <div className="sticky top-0 h-[100svh] overflow-hidden">
+      <div className="sticky top-0 h-[100lvh] overflow-hidden bg-platinum">
         {/* the far side of the door */}
         <div ref={inside} className="absolute inset-0 grid place-items-center text-center text-charcoal opacity-0 will-change-transform motion-reduce:hidden">
           <div className="fx-wrap">
@@ -224,7 +226,7 @@ export default function Warp() {
         <div ref={meta} className="absolute inset-x-0 top-[17%] text-center fx-mono text-cream/70 pointer-events-none opacity-0 motion-reduce:opacity-100">
           Meet your digital co—
         </div>
-        <div ref={side} className="absolute inset-x-0 bottom-7 pointer-events-none opacity-0 motion-reduce:hidden">
+        <div ref={side} className="absolute inset-x-0 top-[100svh] -translate-y-[calc(100%+1.75rem)] pointer-events-none opacity-0 motion-reduce:hidden">
           <div className="fx-wrap flex justify-between fx-mono text-cream/70">
             <span>ALT 35,000 FT</span>
             <span className="hidden sm:inline">Keep scrolling to step inside</span>
