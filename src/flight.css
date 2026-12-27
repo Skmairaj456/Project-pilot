@@ -238,7 +238,10 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Footer wordmark */
 .fx-letter { display: inline-block; transition: transform .6s cubic-bezier(.22,1,.36,1), color .4s; }
-.fx-letter:hover { transform: translateY(-14%) rotate(-3deg); color: #d4c4a8; }
+/* touch screens leave :hover stuck on after a tap */
+@media (hover: hover) {
+  .fx-letter:hover { transform: translateY(-14%) rotate(-3deg); color: #d4c4a8; }
+}
 
 /* Outline text */
 .fx-outline { color: transparent; -webkit-text-stroke: 1px rgba(250, 249, 246, 0.35); }

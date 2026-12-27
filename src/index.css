@@ -4,6 +4,7 @@
 
 @layer base {
   html {
+    @apply bg-charcoal; /* shows when a phone rubber-bands past the top or the footer */
     scroll-behavior: auto;
     overflow-x: hidden;
     -webkit-text-size-adjust: 100%;
@@ -11,7 +12,7 @@
     tap-highlight-color: transparent;
   }
   body {
-    @apply font-sans text-charcoal bg-platinum antialiased;
+    @apply font-sans text-charcoal bg-charcoal antialiased;
     overflow-x: hidden;
     overflow-x: clip; /* hidden would turn body into a scroll container and break position: sticky */
     min-width: 0;
@@ -20,6 +21,9 @@
     -webkit-tap-highlight-color: transparent;
     tap-highlight-color: transparent;
     touch-action: manipulation;
+  }
+  main {
+    @apply bg-platinum;
   }
   h1, h2, h3 {
     overflow-wrap: break-word;

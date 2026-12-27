@@ -43,12 +43,12 @@ export default function Footer() {
             {MORE.map((l) => <li key={l.label}><a href={l.href} className="font-display text-[15px] text-cream/80 hover:text-champagne transition-colors">{l.label}</a></li>)}
           </ul>
         </div>
-        <div>
+        <div className="col-span-2 md:col-span-1">
           <p className="fx-mono text-cream/70">Local time</p>
           <p className="mt-4 font-display text-[15px] text-cream/80 flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse" /> {time} IST · India
           </p>
-          <a href="mailto:services@projectpilot.co.in" className="mt-2 block font-display text-[15px] text-cream/80 hover:text-champagne transition-colors break-all">services@projectpilot.co.in</a>
+          <a href="mailto:services@projectpilot.co.in" className="mt-2 block font-display text-[15px] text-cream/80 hover:text-champagne transition-colors">services@<wbr />projectpilot.co.in</a>
         </div>
       </div>
 
