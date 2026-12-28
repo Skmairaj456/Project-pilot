@@ -2,7 +2,7 @@ import PageShell from '../components/PageShell'
 import FaqList from '../components/FaqList'
 import { Eyebrow, SplitHeading, Reveal } from '../components/fx/Text'
 import FxButton, { Arrow } from '../components/fx/FxButton'
-import { AutomationViz, CrmViz, ErpViz, WebsiteViz } from '../components/home/Services'
+import { AutomationViz, CrmViz, ErpViz, WebsiteViz, WhatsAppViz } from '../components/home/Services'
 import { SERVICES, serviceUrl } from '../data/services'
 import { PROJECTS, projectUrl } from '../lib/projects'
 
@@ -10,12 +10,14 @@ const VISUALS = {
   website: <div className="py-8"><WebsiteViz /></div>,
   erp: <div className="p-4 sm:p-8"><ErpViz /></div>,
   crm: <div className="py-8"><CrmViz /></div>,
+  whatsapp: <div className="py-6 sm:py-8"><WhatsAppViz /></div>,
   automation: <div className="px-4 py-8 sm:p-8"><AutomationViz /></div>,
 }
 const H2 = { fontSize: 'clamp(2.6rem, 6vw, 5.75rem)' }
 
 export default function Service({ slug }) {
   const service = SERVICES.find((s) => s.slug === slug)
+  // not every service has a case study yet
   const project = PROJECTS.find((p) => p.slug === service.project)
   const others = SERVICES.filter((s) => s !== service)
 
@@ -29,7 +31,9 @@ export default function Service({ slug }) {
             <p className="mt-7 text-cream/75 text-[17px] sm:text-[19px] leading-relaxed max-w-[50ch] [text-wrap:pretty]">{service.intro}</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <FxButton href="/book" variant="light">Plan my project</FxButton>
-              <FxButton href={projectUrl(project)} variant="ghost-light">See an example</FxButton>
+              {project
+                ? <FxButton href={projectUrl(project)} variant="ghost-light">See an example</FxButton>
+                : <FxButton href="/contact" variant="ghost-light">Ask a question</FxButton>}
             </div>
           </div>
           <div className={`lg:col-span-5 min-w-0 rounded-[28px] ${service.viz === 'automation' ? 'border border-cream/10 bg-cream/[0.03]' : 'bg-cream text-charcoal'}`} aria-hidden="true">
@@ -76,7 +80,7 @@ export default function Service({ slug }) {
         </div>
       </section>
 
-      <section data-theme="dark" className="bg-charcoal text-cream" aria-label="Related case study">
+      {project && <section data-theme="dark" className="bg-charcoal text-cream" aria-label="Related case study">
         <a href={projectUrl(project)} data-cursor="Open" className="group block py-20 sm:py-32">
           <span className="fx-wrap flex items-end justify-between gap-8">
             <span className="min-w-0">
@@ -87,7 +91,7 @@ export default function Service({ slug }) {
             <span className="shrink-0 grid place-items-center w-14 h-14 sm:w-20 sm:h-20 rounded-full border border-cream/25 transition-colors duration-500 group-hover:bg-brand-orange group-hover:text-charcoal group-hover:border-brand-orange"><Arrow size={24} /></span>
           </span>
         </a>
-      </section>
+      </section>}
 
       <section className="bg-cream py-24 sm:py-36" aria-labelledby="faq-heading">
         <div className="fx-wrap grid lg:grid-cols-12 gap-12">

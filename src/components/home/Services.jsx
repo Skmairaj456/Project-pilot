@@ -204,6 +204,34 @@ export function ErpViz() {
   )
 }
 
+export function WhatsAppViz() {
+  const chat = [
+    { t: 'Hi, is the blue one in stock?', time: '23:41' },
+    { t: 'Yes, 14 left. Want me to reserve one for you?', time: '23:41', us: true },
+    { t: 'Yes please. Can I collect tomorrow?', time: '23:42' },
+    { t: 'Done. Pick it up any time after 10. I will send a reminder.', time: '23:42', us: true },
+  ]
+  return (
+    <div className="mx-5 sm:mx-8 rounded-2xl border border-charcoal/10 bg-platinum overflow-hidden shadow-[0_20px_40px_-25px_rgba(26,26,26,.35)]">
+      <div className="flex items-center gap-3 px-4 py-3 border-b border-charcoal/[0.07] bg-white">
+        <span className="grid place-items-center w-9 h-9 rounded-full bg-charcoal text-cream font-display text-[14px]">Y</span>
+        <span className="leading-tight">
+          <span className="block font-display font-medium text-[15px]">Your business</span>
+          <span className="flex items-center gap-1.5 text-[12px] text-graphite"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />Replies instantly</span>
+        </span>
+      </div>
+      <div className="p-4 flex flex-col gap-2.5">
+        {chat.map((m, i) => (
+          <div key={m.t} className={`fx-b max-w-[82%] rounded-2xl px-3.5 py-2.5 text-[14px] leading-snug ${m.us ? 'self-end rounded-br-md bg-emerald-100' : 'self-start rounded-bl-md bg-white'}`} style={{ animationDelay: `${i * 0.35}s` }}>
+            {m.t}
+            <span className="block mt-1 text-right text-[11px] text-graphite">{m.time}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export function CrmViz() {
   const cols = ['Lead', 'Qualified', 'Won']
   return (
@@ -274,7 +302,7 @@ export default function Services() {
           </Reveal>
           <Reveal delay={0.1} className="lg:col-span-2">
             <SpotlightCard href="/services/ai-automation" dark className="h-full min-h-[460px]">
-              <CardText dark n="04 — Automation & AI" title="Automation & AI" body="It answers the chat at 2am, sorts the leads and sends the follow-ups. Your team wakes up to the good part." tags={['AI agents', 'Chat support', 'Lead routing', 'Workflow automation']} />
+              <CardText dark n="04 — Automation & AI" title="Automation & AI" body="It answers the chat at 2am, sorts the leads and sends the follow-ups. Your team wakes up to the good part." tags={['AI agents', 'WhatsApp chatbots', 'Lead routing', 'Workflow automation']} />
               <div className="mt-auto px-4 sm:px-8 pb-6 h-[220px]"><AutomationViz /></div>
             </SpotlightCard>
           </Reveal>
