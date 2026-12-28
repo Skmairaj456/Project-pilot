@@ -8,8 +8,8 @@ export const SITE = 'https://projectpilot.co.in'
 
 const ORG_ID = `${SITE}/#organization`
 const HOME = {
-  title: 'Website & ERP Development Company in India | Project Pilot',
-  description: 'Project Pilot is a software studio in India. We design and build business websites, custom ERP software, CRMs and AI automation for growing businesses.',
+  title: 'Web & ERP Development Company in Hyderabad | Project Pilot',
+  description: 'Project Pilot is a software studio in Hyderabad, India. We build business websites, custom ERP software, CRMs and AI automation for growing businesses.',
 }
 
 // What people search for, rather than what we call the project internally
@@ -31,7 +31,8 @@ const organization = {
   image: `${SITE}/og-image.png`,
   description: HOME.description,
   email: EMAIL,
-  areaServed: ['IN', 'Worldwide'],
+  address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressRegion: 'Telangana', addressCountry: 'IN' },
+  areaServed: ['Hyderabad', 'IN', 'Worldwide'],
   founder: { '@type': 'Person', name: PROFILE.name, url: `${SITE}/portfolio` },
   knowsAbout: SERVICES.map((s) => s.serviceType),
 }
@@ -89,7 +90,7 @@ export function getSeo(path) {
     case 'portfolio':
       return {
         title: 'Mairaj Shaik, AI Engineer & Founder of Project Pilot',
-        description: 'Mairaj Shaik is an AI engineer and software architect in India who builds AI platforms, automation, ERPs and SaaS products, and founded Project Pilot.',
+        description: 'Mairaj Shaik is an AI engineer and software architect in Hyderabad, India who builds AI platforms, automation, ERPs and SaaS products, and founded Project Pilot.',
         path: '/portfolio',
         graph: [{ '@type': 'Person', name: PROFILE.name, jobTitle: 'AI Engineer & Founder', url: `${SITE}/portfolio`, image: `${SITE}/founder-v2.png`, sameAs: [PROFILE.linkedin, PROFILE.github], worksFor: { '@id': ORG_ID } }],
       }

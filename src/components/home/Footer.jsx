@@ -30,7 +30,7 @@ export default function Footer() {
       <div className="fx-wrap pt-20 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10">
         <div className="col-span-2 md:col-span-3 lg:col-span-1">
           <RocketMark size={44} title="Project Pilot" />
-          <p className="mt-4 text-cream/70 text-[15px] leading-relaxed max-w-[28ch]">Websites, ERPs, business systems &amp; AI automation that earn their keep. Based in India, working worldwide.</p>
+          <p className="mt-4 text-cream/70 text-[15px] leading-relaxed max-w-[28ch]">Websites, ERPs, business systems &amp; AI automation that earn their keep. Based in Hyderabad, India, working worldwide.</p>
         </div>
         <nav aria-label="Services" className="col-span-2 md:col-span-1">
           <p className="fx-mono text-cream/70">Services</p>
@@ -53,7 +53,7 @@ export default function Footer() {
         <div className="col-span-2 md:col-span-3 lg:col-span-1">
           <p className="fx-mono text-cream/70">Local time</p>
           <p className="mt-4 font-display text-[15px] text-cream/80 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse" /> {time} IST · India
+            <span className="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse" /> {time} IST · Hyderabad
           </p>
           <a href="mailto:services@projectpilot.co.in" className="mt-2 block font-display text-[15px] text-cream/80 hover:text-champagne transition-colors">services@<wbr />projectpilot.co.in</a>
         </div>
